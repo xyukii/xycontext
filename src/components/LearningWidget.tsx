@@ -4,11 +4,19 @@ import { SPACES } from '../core/defaults';
 import { t } from '../core/i18n';
 import { getDisplayStreak, getWeeklyCompletedCount } from '../core/streak';
 import { MarkdownNotes } from './MarkdownNotes';
-import type { LearningItem, LearningStatus, Locale, SpaceId, StreakState } from '../core/types';
+import type {
+  CustomSpace,
+  LearningItem,
+  LearningStatus,
+  Locale,
+  SpaceId,
+  StreakState,
+} from '../core/types';
 
 interface LearningWidgetProps {
   locale: Locale;
   activeSpace: SpaceId;
+  customSpaces: CustomSpace[];
   isUnified?: boolean;
   learningQueue: LearningItem[];
   note: string;
@@ -21,7 +29,7 @@ interface LearningWidgetProps {
   onOpenUrl: (url: string) => void;
 }
 
-const SPACE_LABEL_KEY: Record<SpaceId, 'spaceKuliah' | 'spaceKerja' | 'spaceBelajar' | 'spaceUmum'> = {
+const SPACE_LABEL_KEY: Record<string, 'spaceKuliah' | 'spaceKerja' | 'spaceBelajar' | 'spaceUmum'> = {
   kuliah: 'spaceKuliah',
   kerja: 'spaceKerja',
   belajar: 'spaceBelajar',
@@ -31,6 +39,7 @@ const SPACE_LABEL_KEY: Record<SpaceId, 'spaceKuliah' | 'spaceKerja' | 'spaceBela
 export function LearningWidget({
   locale,
   activeSpace,
+  customSpaces,
   isUnified = false,
   learningQueue,
   note,
@@ -227,11 +236,28 @@ export function LearningWidget({
                 </span>
                 <MarkdownNotes
                   locale={locale}
-                  value={notes[sp.id]}
+                  value={notes[sp.id] ?? ''}
                   placeholder={t(locale, 'notesPlaceholder', {
                     space: t(locale, sp.labelKey),
                   })}
                   onChange={(val) => onUpdateNote(sp.id, val)}
+                />
+              </div>
+            ))}
+            {customSpaces.map((cs) => (
+              <div
+                key={cs.id}
+                data-accent={cs.color}
+                className="rounded-xl border border-subtle-token bg-[var(--bg-canvas)]/50 p-3"
+              >
+                <span className="inline-flex items-center rounded-md border accent-bg-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
+                  {cs.label}
+                </span>
+                <MarkdownNotes
+                  locale={locale}
+                  value={notes[cs.id] ?? ''}
+                  placeholder={t(locale, 'notesPlaceholder', { space: cs.label })}
+                  onChange={(val) => onUpdateNote(cs.id, val)}
                 />
               </div>
             ))}
@@ -241,7 +267,9 @@ export function LearningWidget({
             locale={locale}
             value={note}
             placeholder={t(locale, 'notesPlaceholder', {
-              space: t(locale, SPACE_LABEL_KEY[activeSpace]),
+              space: SPACE_LABEL_KEY[activeSpace]
+                ? t(locale, SPACE_LABEL_KEY[activeSpace])
+                : customSpaces.find((c) => c.id === activeSpace)?.label ?? activeSpace,
             })}
             onChange={(val) => onUpdateNote(activeSpace, val)}
           />

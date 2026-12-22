@@ -1,9 +1,23 @@
-export type SpaceId = 'kuliah' | 'kerja' | 'belajar' | 'umum';
+export type BuiltinSpaceId = 'kuliah' | 'kerja' | 'belajar' | 'umum';
+export type SpaceId = BuiltinSpaceId | (string & {});
+export type SpaceAccent = 'indigo' | 'emerald' | 'amber' | 'slate' | 'rose' | 'cyan' | 'violet';
 export type Locale = 'id' | 'en';
 export type ThemePreference = 'system' | 'light' | 'dark';
 export type WorkspaceMode = 'split' | 'unified';
 export type LearningStatus = 'todo' | 'learning' | 'done';
 export type PomodoroPhase = 'focus' | 'shortBreak' | 'longBreak';
+
+export interface CustomSpace {
+  id: string;
+  label: string;
+  description: string;
+  color: SpaceAccent;
+}
+
+export interface FocusBlockerState {
+  enabled: boolean;
+  domains: string[];
+}
 
 export interface SpaceDefinition {
   id: SpaceId;
@@ -112,6 +126,8 @@ export interface WeeklyStats {
 export interface AppState {
   version: number;
   activeSpace: SpaceId;
+  customSpaces: CustomSpace[];
+  focusBlocker: FocusBlockerState;
   sessions: TabSession[];
   quickBookmarks: QuickBookmark[];
   dailyFocus: DailyFocusState;

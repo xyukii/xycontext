@@ -10,7 +10,8 @@
 [![React 19](https://img.shields.io/badge/React-19-0ea5e9?style=flat-square&logo=react&logoColor=white)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
 [![Local First](https://img.shields.io/badge/Privacy-100%25_Local-059669?style=flat-square)](PRIVACY.md)
-[![Version](https://img.shields.io/badge/version-1.4.0-d97706?style=flat-square)](CHROMEWEBSTORE.md)
+[![Version](https://img.shields.io/badge/version-1.5.0-d97706?style=flat-square)](CHROMEWEBSTORE.md)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square)](LICENSE)
 
 [Fitur](#-fitur-utama) · [Shortcut](#-shortcut-keyboard) · [Memasang di Chrome](#-memasang-di-chrome-load-unpacked) · [Pengembangan & QA](#-pengembangan-qa--qc) · [Privasi](#-privasi--keamanan) · [Roadmap](#-roadmap)
 
@@ -32,10 +33,10 @@ Aktivitas yang bercabang antara **kuliah**, **kerja**, dan **belajar skill baru*
 
 | Fitur | Ringkasan |
 | --- | --- |
-| **Context Spaces & Mode Gabungan** | Pisahkan aktivitas ke 4 ruang kerja (**Kuliah**, **Kerja**, **Belajar**, **Umum**), atau satukan semuanya dalam satu tampilan lewat mode **Semua** (`Alt+0`). Masing-masing space punya aksen warna, pintasan, sesi tab, catatan, dan antrean belajar tersendiri. |
+| **Context Spaces, Custom & Mode Gabungan** | 4 ruang kerja default (**Kuliah**, **Kerja**, **Belajar**, **Umum**) + **Custom Spaces** buatan sendiri (pilih warna aksen), atau satukan semuanya lewat mode **Semua** (`Alt+0`). |
 | **Quick Bookmarks** | Speed Dial pintasan favorit per space agar situs utama (LMS, GitHub, Figma, roadmap, dll.) bisa dibuka sekali klik. |
 | **Tab Manager (ala OneTab)** | Simpan & tutup semua tab aktif (*skip* tab di-pin & halaman internal Chrome), *drag-and-drop* tab antar sesi, pindah sesi antar space, *inline rename*, **Copy as Markdown**, favicon asli, deteksi duplikat URL, label sesi lama (30+ hari), dan kunci (*Lock*) koleksi penting. |
-| **Daily Top 3 + Pomodoro** | Tetapkan 1 target prioritas untuk Kuliah, Kerja, dan Belajar setiap hari. Lengkap dengan timer Pomodoro (`chrome.alarms` + badge + notifikasi) dan **Launch Mode** per space. |
+| **Daily Top 3 + Pomodoro & Blocker** | Tetapkan 1 target prioritas untuk Kuliah, Kerja, dan Belajar setiap hari. Lengkap dengan timer Pomodoro (`chrome.alarms` + badge + notifikasi), **Focus Site Blocker** ringan saat sesi fokus berjalan, dan **Launch Mode** per space. |
 | **Learning Queue, Notes & Insights** | Inbox baca/tonton (*Belum*, *Lagi Dipelajari*, *Selesai*), **Catatan Markdown** per space (*checklist* interaktif + blok kode dengan tombol *copy*), *streak* harian, dan kartu **Insight Mingguan**. |
 | **Deadlines & Jadwal** | Countdown otomatis untuk deadline tugas/deliverable terdekat plus daftar jadwal harian manual. |
 | **Command Palette (`Ctrl+K`) & Web Search** | Kotak pencarian web di dashboard yang mengikuti *search engine default* browser (`Enter` tab ini, `Ctrl+Enter` tab baru), plus `Ctrl+K` untuk mencari tab terbuka, tab tersimpan, bookmark, catatan, learning queue, web search, atau pindah space. |
@@ -151,7 +152,7 @@ Tidak ada `host_permissions` (`<all_urls>`). Detail lengkap tersedia di [PRIVACY
 ## Publish ke Chrome Web Store
 
 - Checklist lengkap, copy listing, dan justifikasi izin: [CHROMEWEBSTORE.md](./CHROMEWEBSTORE.md)
-- Output paket siap upload: `release/xycontext-v1.4.0.zip` (dihasilkan oleh `npm run package`)
+- Output paket siap upload: `release/xycontext-v1.5.0.zip` (dihasilkan oleh `npm run package`)
 - Generator screenshot Chrome Web Store (`1280×800`): `npm run screenshots`
 
 ---
@@ -164,7 +165,14 @@ Tidak ada `host_permissions` (`<all_urls>`). Detail lengkap tersedia di [PRIVACY
 - [x] **v1.2** — *Drag-and-drop* tab antar sesi, pindah sesi antar space, label sesi lama (30+ hari), dan skrip auto-screenshot CWS
 - [x] **v1.3** — **Unified Workspace Mode** (`Semua` / `Terpisah`, shortcut `Alt+0`) dengan grid Catatan Markdown 2×2
 - [x] **v1.4** — Pencarian web mengikuti *search engine default* browser di Dashboard & Command Palette (`Ctrl+K`)
-- [ ] **v2.0** — Sinkronisasi Google Calendar opsional (*read-only*)
+- [x] **v1.5** — **Custom Spaces** (tambah/hapus dengan warna aksen) & **Focus Site Blocker** ringan saat timer Pomodoro Fokus berjalan
+- [ ] **v1.6 / v2.0** — Lihat roadmap lengkap di [plan.md](./plan.md)
+
+---
+
+## License
+
+Dilisensikan di bawah **Apache License 2.0** — lihat file [LICENSE](./LICENSE).
 
 ---
 

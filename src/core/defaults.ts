@@ -12,6 +12,22 @@ export const SPACES: SpaceDefinition[] = [
 ];
 
 export const PRIMARY_FOCUS_SPACES: SpaceId[] = ['kuliah', 'kerja', 'belajar'];
+export const DEFAULT_SPACE_ACCENTS: Record<string, 'indigo' | 'emerald' | 'amber' | 'slate'> = {
+  kuliah: 'indigo',
+  kerja: 'emerald',
+  belajar: 'amber',
+  umum: 'slate',
+};
+export const SPACE_ACCENT_OPTIONS = ['indigo', 'emerald', 'amber', 'rose', 'cyan', 'violet', 'slate'] as const;
+
+export function getSpaceAccent(
+  spaceId: SpaceId,
+  customSpaces: Array<{ id: string; color: string }> = [],
+): string {
+  const custom = customSpaces.find((s) => s.id === spaceId);
+  if (custom) return custom.color;
+  return DEFAULT_SPACE_ACCENTS[spaceId] ?? 'slate';
+}
 
 export function getLocalDateString(date = new Date()): string {
   const y = date.getFullYear();
@@ -43,6 +59,11 @@ export function createDefaultState(): AppState {
   return {
     version: SCHEMA_VERSION,
     activeSpace: 'kuliah',
+    customSpaces: [],
+    focusBlocker: {
+      enabled: true,
+      domains: [],
+    },
     sessions: [],
     quickBookmarks: [],
     dailyFocus: createEmptyDailyFocus(today),
@@ -101,6 +122,11 @@ export function createSampleState(locale: 'id' | 'en' = 'id'): AppState {
   return {
     version: SCHEMA_VERSION,
     activeSpace: 'kuliah',
+    customSpaces: [],
+    focusBlocker: {
+      enabled: true,
+      domains: ['instagram.com', 'tiktok.com', 'x.com'],
+    },
     quickBookmarks: [
       { id: 'qb_1', spaceId: 'kuliah', title: 'Google Scholar', url: 'https://scholar.google.com' },
       { id: 'qb_2', spaceId: 'kuliah', title: 'Overleaf', url: 'https://www.overleaf.com' },

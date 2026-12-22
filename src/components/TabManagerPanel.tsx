@@ -18,11 +18,12 @@ import { SPACES } from '../core/defaults';
 import { t } from '../core/i18n';
 import { countDuplicateTabs, getDomainLabel } from '../core/tabs';
 import { FaviconImg } from './FaviconImg';
-import type { Locale, SpaceId, TabSession } from '../core/types';
+import type { CustomSpace, Locale, SpaceId, TabSession } from '../core/types';
 
 interface TabManagerPanelProps {
   locale: Locale;
   activeSpace: SpaceId;
+  customSpaces: CustomSpace[];
   isUnified?: boolean;
   sessions: TabSession[];
   onSaveAndCollapse: (customTitle: string) => void;
@@ -48,6 +49,7 @@ function getStaleDays(isoDate: string): number {
 export function TabManagerPanel({
   locale,
   activeSpace,
+  customSpaces,
   isUnified = false,
   sessions,
   onSaveAndCollapse,
@@ -334,6 +336,11 @@ export function TabManagerPanel({
                       {SPACES.map((sp) => (
                         <option key={sp.id} value={sp.id}>
                           {t(locale, sp.labelKey)}
+                        </option>
+                      ))}
+                      {customSpaces.map((cs) => (
+                        <option key={cs.id} value={cs.id}>
+                          {cs.label}
                         </option>
                       ))}
                     </select>

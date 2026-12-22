@@ -223,4 +223,32 @@ test.describe('XYContext Dashboard E2E QA', () => {
     await expect(palette.getByText('Cari "belajar vite" di web')).toBeVisible();
     await page.keyboard.press('Escape');
   });
+
+  test('creates a Custom Space and adds a Focus Site Blocker domain in Settings', async ({
+    page,
+  }) => {
+    await page.goto('/newtab.html');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+
+    await page.getByRole('button', { name: 'Pengaturan' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Pengaturan' });
+
+    // Create custom space "Skripsi"
+    await dialog.getByPlaceholder('Nama space, mis. Skripsi').fill('Skripsi');
+    await dialog.getByPlaceholder('Deskripsi singkat (opsional)').fill('Riset & bimbingan');
+    await dialog.locator('form:has(input[placeholder*="Skripsi"]) button[type="submit"]').click();
+    await expect(dialog.getByText('Skripsi')).toBeVisible();
+
+    // Add blocked domain "instagram.com"
+    await dialog.getByPlaceholder(/instagram\.com/).fill('https://www.instagram.com/feed');
+    await dialog.locator('form:has(input[placeholder*="instagram"]) button[type="submit"]').click();
+    await expect(dialog.getByText('instagram.com', { exact: true })).toBeVisible();
+
+    await page.keyboard.press('Escape');
+
+    // Custom space appears in header navigation & switches cleanly
+    await page.getByRole('navigation', { name: 'Context Spaces' }).getByRole('button', { name: 'Skripsi' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Skripsi' })).toBeVisible();
+  });
 });

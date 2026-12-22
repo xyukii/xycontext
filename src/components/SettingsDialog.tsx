@@ -1,13 +1,28 @@
-import { useEffect, useRef } from 'react';
-import { Download, Upload, Trash2, X, Sparkles } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Download, Upload, Trash2, X, Sparkles, Plus, Shield } from 'lucide-react';
+import { SPACE_ACCENT_OPTIONS } from '../core/defaults';
+import { normalizeBlockedDomain } from '../core/blocker';
 import { t } from '../core/i18n';
-import type { Locale, SettingsState, ThemePreference, WorkspaceMode } from '../core/types';
+import type {
+  CustomSpace,
+  FocusBlockerState,
+  Locale,
+  SettingsState,
+  SpaceAccent,
+  ThemePreference,
+  WorkspaceMode,
+} from '../core/types';
 
 interface SettingsDialogProps {
   open: boolean;
   onClose: () => void;
   settings: SettingsState;
+  customSpaces: CustomSpace[];
+  focusBlocker: FocusBlockerState;
   onUpdateSettings: (patch: Partial<SettingsState>) => void;
+  onAddCustomSpace: (label: string, description: string, color: SpaceAccent) => void;
+  onDeleteCustomSpace: (id: string) => void;
+  onUpdateFocusBlocker: (patch: Partial<FocusBlockerState>) => void;
   onLoadSampleData: () => void;
   onExportBackup: () => void;
   onImportBackup: (file: File) => void;
@@ -18,7 +33,12 @@ export function SettingsDialog({
   open,
   onClose,
   settings,
+  customSpaces,
+  focusBlocker,
   onUpdateSettings,
+  onAddCustomSpace,
+  onDeleteCustomSpace,
+  onUpdateFocusBlocker,
   onLoadSampleData,
   onExportBackup,
   onImportBackup,
@@ -27,6 +47,10 @@ export function SettingsDialog({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const resetConfirmRef = useRef<HTMLDialogElement>(null);
+  const [newSpaceName, setNewSpaceName] = useState('');
+  const [newSpaceDesc, setNewSpaceDesc] = useState('');
+  const [newSpaceColor, setNewSpaceColor] = useState<SpaceAccent>('rose');
+  const [newDomain, setNewDomain] = useState('');
   const locale = settings.locale;
 
   useEffect(() => {
@@ -82,7 +106,7 @@ export function SettingsDialog({
           </button>
         </div>
 
-        <div className="space-y-5 p-5 text-xs">
+        <div className="max-h-[76vh] space-y-5 overflow-y-auto p-5 text-xs">
           {/* Language */}
           <div>
             <p className="font-medium text-primary-token">{t(locale, 'languageLabel')}</p>
@@ -210,6 +234,156 @@ export function SettingsDialog({
                 />
               </label>
             </div>
+          </div>
+
+          {/* Custom Spaces */}
+          <div className="border-t border-subtle-token pt-4">
+            <p className="font-medium text-primary-token">{t(locale, 'customSpacesTitle')}</p>
+            <p className="mt-0.5 text-[11px] text-muted-token">{t(locale, 'customSpacesDesc')}</p>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!newSpaceName.trim()) return;
+                onAddCustomSpace(newSpaceName.trim(), newSpaceDesc.trim(), newSpaceColor);
+                setNewSpaceName('');
+                setNewSpaceDesc('');
+              }}
+              className="mt-2.5 space-y-2"
+            >
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={newSpaceName}
+                  onChange={(e) => setNewSpaceName(e.target.value)}
+                  placeholder={t(locale, 'customSpaceNamePlaceholder')}
+                  className="flex-1 rounded-lg border border-subtle-token surface-muted px-2.5 py-1.5 text-primary-token placeholder:text-muted-token"
+                />
+                <select
+                  aria-label="Space color"
+                  value={newSpaceColor}
+                  onChange={(e) => setNewSpaceColor(e.target.value as SpaceAccent)}
+                  className="rounded-lg border border-subtle-token surface-muted px-2 py-1.5 text-primary-token"
+                >
+                  {SPACE_ACCENT_OPTIONS.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={newSpaceDesc}
+                  onChange={(e) => setNewSpaceDesc(e.target.value)}
+                  placeholder={t(locale, 'customSpaceDescPlaceholder')}
+                  className="flex-1 rounded-lg border border-subtle-token surface-muted px-2.5 py-1.5 text-primary-token placeholder:text-muted-token"
+                />
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-1 rounded-lg border border-strong-token surface-card px-3 py-1.5 font-medium text-primary-token hover-surface"
+                >
+                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                  {t(locale, 'addBtn')}
+                </button>
+              </div>
+            </form>
+
+            {customSpaces.length > 0 && (
+              <ul className="mt-2.5 space-y-1.5">
+                {customSpaces.map((cs) => (
+                  <li
+                    key={cs.id}
+                    data-accent={cs.color}
+                    className="flex items-center justify-between gap-2 rounded-lg border border-subtle-token bg-[var(--bg-canvas)]/50 px-2.5 py-1.5"
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="h-2.5 w-2.5 shrink-0 rounded-full accent-solid" />
+                      <span className="truncate font-medium text-primary-token">{cs.label}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onDeleteCustomSpace(cs.id)}
+                      aria-label={`Delete space ${cs.label}`}
+                      className="rounded p-1 text-muted-token hover-surface"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          {/* Focus Site Blocker */}
+          <div className="border-t border-subtle-token pt-4">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                <Shield className="h-3.5 w-3.5 accent-text" aria-hidden="true" />
+                <p className="font-medium text-primary-token">{t(locale, 'focusBlockerTitle')}</p>
+              </div>
+              <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-secondary-token">
+                <input
+                  type="checkbox"
+                  checked={focusBlocker.enabled}
+                  onChange={(e) => onUpdateFocusBlocker({ enabled: e.target.checked })}
+                  className="h-3.5 w-3.5 rounded accent-[var(--space-accent)]"
+                />
+                {t(locale, 'focusBlockerEnabled')}
+              </label>
+            </div>
+            <p className="mt-0.5 text-[11px] text-muted-token">{t(locale, 'focusBlockerDesc')}</p>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const clean = normalizeBlockedDomain(newDomain);
+                if (!clean || focusBlocker.domains.includes(clean)) return;
+                onUpdateFocusBlocker({ domains: [...focusBlocker.domains, clean] });
+                setNewDomain('');
+              }}
+              className="mt-2.5 flex gap-2"
+            >
+              <input
+                type="text"
+                value={newDomain}
+                onChange={(e) => setNewDomain(e.target.value)}
+                placeholder={t(locale, 'focusBlockerPlaceholder')}
+                className="flex-1 rounded-lg border border-subtle-token surface-muted px-2.5 py-1.5 text-primary-token placeholder:text-muted-token"
+              />
+              <button
+                type="submit"
+                className="inline-flex items-center gap-1 rounded-lg border border-strong-token surface-card px-3 py-1.5 font-medium text-primary-token hover-surface"
+              >
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                {t(locale, 'addBtn')}
+              </button>
+            </form>
+            {focusBlocker.domains.length === 0 ? (
+              <p className="mt-2 text-[11px] text-muted-token">{t(locale, 'focusBlockerEmpty')}</p>
+            ) : (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {focusBlocker.domains.map((domain) => (
+                  <span
+                    key={domain}
+                    className="inline-flex items-center gap-1 rounded-full border border-subtle-token surface-muted px-2.5 py-0.5 text-[11px] text-primary-token"
+                  >
+                    {domain}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onUpdateFocusBlocker({
+                          domains: focusBlocker.domains.filter((d) => d !== domain),
+                        })
+                      }
+                      aria-label={`Remove ${domain}`}
+                      className="rounded-full p-0.5 text-muted-token hover-surface"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Backup & Restore */}

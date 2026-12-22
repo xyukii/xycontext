@@ -5,15 +5,17 @@ import {
   BookOpen,
   Compass,
   LayoutGrid,
+  Folder,
   Search,
   Settings,
 } from 'lucide-react';
 import { SPACES } from '../core/defaults';
 import { t } from '../core/i18n';
-import type { Locale, SpaceId, WorkspaceMode } from '../core/types';
+import type { CustomSpace, Locale, SpaceId, WorkspaceMode } from '../core/types';
 
 interface HeaderProps {
   activeSpace: SpaceId;
+  customSpaces: CustomSpace[];
   workspaceMode: WorkspaceMode;
   locale: Locale;
   openTabsCount: number;
@@ -23,7 +25,7 @@ interface HeaderProps {
   onOpenSettings: () => void;
 }
 
-const SPACE_ICONS = {
+const SPACE_ICONS: Record<string, typeof Compass> = {
   kuliah: GraduationCap,
   kerja: Briefcase,
   belajar: BookOpen,
@@ -32,6 +34,7 @@ const SPACE_ICONS = {
 
 export function Header({
   activeSpace,
+  customSpaces,
   workspaceMode,
   locale,
   openTabsCount,
@@ -103,7 +106,7 @@ export function Header({
           </button>
           <span className="mx-0.5 h-4 w-px bg-[var(--border-subtle)]" aria-hidden="true" />
           {SPACES.map((space) => {
-            const Icon = SPACE_ICONS[space.id];
+            const Icon = SPACE_ICONS[space.id] ?? Folder;
             const isActive = !isUnified && activeSpace === space.id;
             return (
               <button
@@ -123,6 +126,30 @@ export function Header({
                   aria-hidden="true"
                 />
                 <span>{t(locale, space.labelKey)}</span>
+              </button>
+            );
+          })}
+          {customSpaces.map((cs) => {
+            const isActive = !isUnified && activeSpace === cs.id;
+            return (
+              <button
+                key={cs.id}
+                type="button"
+                data-accent={cs.color}
+                aria-pressed={isActive}
+                onClick={() => onSelectSpace(cs.id)}
+                title={cs.description || cs.label}
+                className={`btn-press flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium ${
+                  isActive
+                    ? 'surface-card text-primary-token border border-strong-token shadow-sm'
+                    : 'border border-transparent text-secondary-token hover-surface'
+                }`}
+              >
+                <Folder
+                  className={`h-3.5 w-3.5 ${isActive ? 'accent-text' : ''}`}
+                  aria-hidden="true"
+                />
+                <span>{cs.label}</span>
               </button>
             );
           })}

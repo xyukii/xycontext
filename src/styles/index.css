@@ -56,10 +56,47 @@
   --space-accent-border: light-dark(#fde68a, rgba(251, 191, 36, 0.35));
 }
 
-[data-space="umum"] {
+[data-space="umum"],
+[data-accent="slate"] {
   --space-accent: light-dark(#475569, #94a3b8);
   --space-accent-soft: light-dark(#f1f5f9, rgba(148, 163, 184, 0.14));
   --space-accent-border: light-dark(#cbd5e1, rgba(148, 163, 184, 0.3));
+}
+
+[data-accent="indigo"] {
+  --space-accent: light-dark(#4f46e5, #818cf8);
+  --space-accent-soft: light-dark(#eef2ff, rgba(99, 102, 241, 0.16));
+  --space-accent-border: light-dark(#c7d2fe, rgba(129, 140, 248, 0.35));
+}
+
+[data-accent="emerald"] {
+  --space-accent: light-dark(#059669, #34d399);
+  --space-accent-soft: light-dark(#ecfdf5, rgba(16, 185, 129, 0.15));
+  --space-accent-border: light-dark(#a7f3d0, rgba(52, 211, 153, 0.35));
+}
+
+[data-accent="amber"] {
+  --space-accent: light-dark(#d97706, #fbbf24);
+  --space-accent-soft: light-dark(#fffbeb, rgba(245, 158, 11, 0.15));
+  --space-accent-border: light-dark(#fde68a, rgba(251, 191, 36, 0.35));
+}
+
+[data-accent="rose"] {
+  --space-accent: light-dark(#e11d48, #fb7185);
+  --space-accent-soft: light-dark(#fff1f2, rgba(244, 63, 94, 0.16));
+  --space-accent-border: light-dark(#fecdd3, rgba(251, 113, 133, 0.35));
+}
+
+[data-accent="cyan"] {
+  --space-accent: light-dark(#0891b2, #22d3ee);
+  --space-accent-soft: light-dark(#ecfeff, rgba(6, 182, 212, 0.15));
+  --space-accent-border: light-dark(#a5f3fc, rgba(34, 211, 238, 0.35));
+}
+
+[data-accent="violet"] {
+  --space-accent: light-dark(#7c3aed, #a78bfa);
+  --space-accent-soft: light-dark(#f5f3ff, rgba(139, 92, 246, 0.16));
+  --space-accent-border: light-dark(#ddd6fe, rgba(167, 139, 250, 0.35));
 }
 
 html,

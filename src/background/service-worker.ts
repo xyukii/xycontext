@@ -2,6 +2,7 @@ import { APP_STATE_KEY, createDefaultState, createId } from '../core/defaults';
 import { completePomodoroPhase } from '../core/pomodoro';
 import { normalizeLoadedState } from '../core/storage';
 import { getDomainLabel, isSaveableUrl, saveAndCollapseCurrentWindow } from '../core/tabs';
+import { isUrlBlocked } from '../core/blocker';
 import type { SpaceId } from '../core/types';
 
 const POMODORO_ALARM = 'xycontext_pomodoro_end';
@@ -154,6 +155,29 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
         ? `"${title}" disimpan ke space ${matchedSpace.spaceId}.`
         : `"${title}" saved to ${matchedSpace.spaceId}.`,
     );
+  }
+});
+
+chrome.tabs.onUpdated.addListener(async (tabId, changeInfo) => {
+  if (!changeInfo.url) return;
+  try {
+    const raw = await chrome.storage.local.get(APP_STATE_KEY);
+    const state = normalizeLoadedState(raw[APP_STATE_KEY]);
+    if (
+      !state.focusBlocker.enabled ||
+      state.pomodoro.status !== 'running' ||
+      state.pomodoro.phase !== 'focus'
+    ) {
+      return;
+    }
+    const matchedDomain = isUrlBlocked(changeInfo.url, state.focusBlocker.domains);
+    if (!matchedDomain) return;
+    const blockUrl = `${chrome.runtime.getURL('focus-block.html')}?site=${encodeURIComponent(matchedDomain)}`;
+    if (!changeInfo.url.startsWith(chrome.runtime.getURL('focus-block.html'))) {
+      await chrome.tabs.update(tabId, { url: blockUrl });
+    }
+  } catch (err) {
+    console.error('Focus blocker check error:', err);
   }
 });
 

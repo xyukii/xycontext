@@ -1,7 +1,7 @@
 {
   "name": "xycontext",
   "private": true,
-  "version": "1.4.0",
+  "version": "1.5.0",
   "type": "module",
   "description": "XYContext — Local-first Context Space Dashboard & Tab Session Manager (Manifest V3)",
   "scripts": {

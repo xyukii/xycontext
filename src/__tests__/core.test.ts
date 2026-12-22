@@ -22,6 +22,7 @@ import {
 import { parseAndValidateBackup, serializeBackup } from '../core/backup';
 import { createDefaultState, createSampleState } from '../core/defaults';
 import { buildFallbackSearchUrl, runBrowserSearch } from '../core/search';
+import { isUrlBlocked, normalizeBlockedDomain } from '../core/blocker';
 
 describe('Tab Manager helpers', () => {
   it('filters out internal browser URLs', () => {
@@ -198,5 +199,23 @@ describe('Browser default search engine helper', () => {
     } finally {
       (globalThis as { chrome?: unknown }).chrome = origChrome;
     }
+  });
+});
+
+describe('Focus Site Blocker helper', () => {
+  it('normalizes blocked domain inputs cleanly', () => {
+    expect(normalizeBlockedDomain('https://www.Instagram.com/reels/')).toBe('instagram.com');
+    expect(normalizeBlockedDomain('www.tiktok.com')).toBe('tiktok.com');
+    expect(normalizeBlockedDomain('  x.com  ')).toBe('x.com');
+  });
+
+  it('matches exact and subdomain URLs while ignoring unrelated domains and chrome URLs', () => {
+    const blocked = ['instagram.com', 'tiktok.com'];
+    expect(isUrlBlocked('https://instagram.com/explore', blocked)).toBe('instagram.com');
+    expect(isUrlBlocked('https://www.instagram.com/', blocked)).toBe('instagram.com');
+    expect(isUrlBlocked('https://m.tiktok.com/v/123', blocked)).toBe('tiktok.com');
+    expect(isUrlBlocked('https://notinstagram.com/', blocked)).toBeNull();
+    expect(isUrlBlocked('https://github.com/', blocked)).toBeNull();
+    expect(isUrlBlocked('chrome://extensions', blocked)).toBeNull();
   });
 });

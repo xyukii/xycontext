@@ -54,26 +54,36 @@ export function normalizeLoadedState(raw: unknown): AppState {
       }
     : fallback.pomodoro;
 
+  const customSpaces = Array.isArray(obj.customSpaces) ? obj.customSpaces : fallback.customSpaces;
+  const validSpaceIds = new Set(['kuliah', 'kerja', 'belajar', 'umum', ...customSpaces.map((s) => s.id)]);
+  const notes: Record<string, string> = {
+    kuliah: obj.notes?.kuliah ?? '',
+    kerja: obj.notes?.kerja ?? '',
+    belajar: obj.notes?.belajar ?? '',
+    umum: obj.notes?.umum ?? '',
+  };
+  for (const cs of customSpaces) {
+    notes[cs.id] = obj.notes?.[cs.id] ?? '';
+  }
+
   return {
     version: fallback.version,
-    activeSpace:
-      obj.activeSpace === 'kuliah' ||
-      obj.activeSpace === 'kerja' ||
-      obj.activeSpace === 'belajar' ||
-      obj.activeSpace === 'umum'
-        ? obj.activeSpace
-        : fallback.activeSpace,
+    activeSpace: obj.activeSpace && validSpaceIds.has(obj.activeSpace)
+      ? obj.activeSpace
+      : fallback.activeSpace,
+    customSpaces,
+    focusBlocker: obj.focusBlocker
+      ? {
+          enabled: typeof obj.focusBlocker.enabled === 'boolean' ? obj.focusBlocker.enabled : true,
+          domains: Array.isArray(obj.focusBlocker.domains) ? obj.focusBlocker.domains : [],
+        }
+      : fallback.focusBlocker,
     sessions: Array.isArray(obj.sessions) ? obj.sessions : fallback.sessions,
     quickBookmarks: Array.isArray(obj.quickBookmarks) ? obj.quickBookmarks : fallback.quickBookmarks,
     dailyFocus,
     pomodoro,
     learningQueue: Array.isArray(obj.learningQueue) ? obj.learningQueue : fallback.learningQueue,
-    notes: {
-      kuliah: obj.notes?.kuliah ?? '',
-      kerja: obj.notes?.kerja ?? '',
-      belajar: obj.notes?.belajar ?? '',
-      umum: obj.notes?.umum ?? '',
-    },
+    notes,
     streak: obj.streak
       ? {
           currentStreak: Number(obj.streak.currentStreak) || 0,

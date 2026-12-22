@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Archive, BookMarked, ExternalLink, GraduationCap, Briefcase, BookOpen, Compass } from 'lucide-react';
+import { Archive, BookMarked, ExternalLink, GraduationCap, Briefcase, BookOpen, Compass, Folder } from 'lucide-react';
 import { createDefaultState, createId, SPACES } from '../core/defaults';
 import { t } from '../core/i18n';
 import { applyThemePreference, loadAppState, saveAppState } from '../core/storage';
 import { isSaveableUrl, openUrlInNewTab, saveAndCollapseCurrentWindow } from '../core/tabs';
 import type { AppState, SpaceId } from '../core/types';
 
-const SPACE_ICONS = {
+const SPACE_ICONS: Record<string, typeof Compass> = {
   kuliah: GraduationCap,
   kerja: Briefcase,
   belajar: BookOpen,
@@ -104,7 +104,7 @@ export function PopupApp() {
       {/* Space quick switcher */}
       <div className="mt-3 grid grid-cols-2 gap-1.5">
         {SPACES.map((space) => {
-          const Icon = SPACE_ICONS[space.id];
+          const Icon = SPACE_ICONS[space.id] ?? Folder;
           const active = space.id === activeSpace;
           return (
             <button
@@ -119,6 +119,25 @@ export function PopupApp() {
             >
               <Icon className="h-3.5 w-3.5" aria-hidden="true" />
               {t(locale, space.labelKey)}
+            </button>
+          );
+        })}
+        {state.customSpaces.map((cs) => {
+          const active = cs.id === activeSpace;
+          return (
+            <button
+              key={cs.id}
+              type="button"
+              data-accent={cs.color}
+              onClick={() => void handleSelectSpace(cs.id)}
+              className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
+                active
+                  ? 'accent-bg-soft'
+                  : 'border-subtle-token surface-card text-secondary-token hover-surface'
+              }`}
+            >
+              <Folder className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="truncate">{cs.label}</span>
             </button>
           );
         })}

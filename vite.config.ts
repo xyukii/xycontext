@@ -14,6 +14,7 @@ export default defineConfig({
       input: {
         newtab: resolve(__dirname, 'newtab.html'),
         popup: resolve(__dirname, 'popup.html'),
+        'focus-block': resolve(__dirname, 'focus-block.html'),
         'service-worker': resolve(__dirname, 'src/background/service-worker.ts'),
       },
       output: {
