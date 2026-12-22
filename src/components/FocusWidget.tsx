@@ -88,9 +88,9 @@ export function FocusWidget({
                   aria-checked={item.done}
                   aria-label={t(locale, FOCUS_LABELS[area])}
                   onClick={() => onToggleFocusDone(item.id)}
-                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                  className={`btn-press flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
                     item.done
-                      ? 'border-transparent accent-solid'
+                      ? 'animate-pop border-transparent accent-solid'
                       : 'border-strong-token surface-muted hover-surface'
                   }`}
                 >
@@ -122,6 +122,12 @@ export function FocusWidget({
             <h2 className="text-sm font-semibold text-primary-token">
               {t(locale, 'pomodoroTitle')}
             </h2>
+            {pomodoro.status === 'running' && (
+              <span
+                className="animate-pulse-dot h-2 w-2 rounded-full accent-solid"
+                aria-hidden="true"
+              />
+            )}
           </div>
           <div className="flex gap-1">
             {(['focus', 'shortBreak', 'longBreak'] as PomodoroPhase[]).map((p) => {
@@ -157,7 +163,7 @@ export function FocusWidget({
               <button
                 type="button"
                 onClick={onPomodoroPause}
-                className="inline-flex items-center gap-1 rounded-lg border border-strong-token surface-muted px-3 py-1.5 text-xs font-medium text-primary-token hover-surface"
+                className="btn-press inline-flex items-center gap-1 rounded-lg border border-strong-token surface-muted px-3 py-1.5 text-xs font-medium text-primary-token hover-surface"
               >
                 <Pause className="h-3.5 w-3.5" aria-hidden="true" />
                 {t(locale, 'pause')}
@@ -166,7 +172,7 @@ export function FocusWidget({
               <button
                 type="button"
                 onClick={onPomodoroStart}
-                className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold accent-solid hover:opacity-90"
+                className="btn-press inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold accent-solid hover:opacity-90"
               >
                 <Play className="h-3.5 w-3.5" aria-hidden="true" />
                 {t(locale, 'start')}

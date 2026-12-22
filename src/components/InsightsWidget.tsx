@@ -43,7 +43,7 @@ export function InsightsWidget({ locale, streak, weeklyStats }: InsightsWidgetPr
         {metrics.map(({ label, value, icon: Icon }) => (
           <div
             key={label}
-            className="rounded-xl border border-subtle-token bg-[var(--bg-canvas)]/60 p-2.5 text-center"
+            className="card-interactive rounded-xl border border-subtle-token bg-[var(--bg-canvas)]/60 p-2.5 text-center"
           >
             <Icon className="mx-auto h-3.5 w-3.5 accent-text" aria-hidden="true" />
             <p className="mt-1 font-mono text-lg font-semibold leading-none text-primary-token tabular-nums">

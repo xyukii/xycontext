@@ -55,7 +55,7 @@ export function QuickBookmarksBar({
         <button
           type="button"
           onClick={() => setShowForm((v) => !v)}
-          className="inline-flex items-center gap-1 rounded-lg border border-subtle-token px-2 py-1 text-[11px] font-medium text-secondary-token hover-surface"
+          className="btn-press inline-flex items-center gap-1 rounded-lg border border-subtle-token px-2 py-1 text-[11px] font-medium text-secondary-token hover-surface"
         >
           <Plus className="h-3 w-3" aria-hidden="true" />
           {t(locale, 'speedDialAdd')}
@@ -98,7 +98,7 @@ export function QuickBookmarksBar({
           {items.map((item) => (
             <div
               key={item.id}
-              className="group relative flex items-center rounded-xl border border-subtle-token bg-[var(--bg-canvas)]/60 transition-colors hover-surface"
+              className="card-interactive group relative flex items-center rounded-xl border border-subtle-token bg-[var(--bg-canvas)]/60 hover-surface"
             >
               <button
                 type="button"

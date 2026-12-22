@@ -81,9 +81,9 @@ export function Header({
                 aria-pressed={isActive}
                 onClick={() => onSelectSpace(space.id)}
                 title={`${t(locale, space.labelKey)} — ${t(locale, space.descKey)} (Alt+${space.shortcut})`}
-                className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`btn-press flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium ${
                   isActive
-                    ? 'surface-card text-primary-token border border-strong-token'
+                    ? 'surface-card text-primary-token border border-strong-token shadow-sm'
                     : 'border border-transparent text-secondary-token hover-surface'
                 }`}
               >

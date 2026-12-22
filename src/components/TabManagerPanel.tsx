@@ -176,7 +176,7 @@ export function TabManagerPanel({
         <button
           type="button"
           onClick={handleSaveClick}
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold accent-solid transition-opacity hover:opacity-90"
+          className="btn-press inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold accent-solid hover:opacity-90"
         >
           <Archive className="h-3.5 w-3.5" aria-hidden="true" />
           {t(locale, 'saveCollapseBtn')}
@@ -240,7 +240,7 @@ export function TabManagerPanel({
                 }}
                 onDragLeave={() => setDragOverSessionId((id) => (id === session.id ? null : id))}
                 onDrop={(e) => handleDrop(e, session.id)}
-                className={`rounded-xl border p-3.5 transition-colors ${
+                className={`card-interactive rounded-xl border p-3.5 ${
                   isDragOver
                     ? 'border-[var(--space-accent)] bg-[var(--space-accent-soft)]'
                     : 'border-subtle-token bg-[var(--bg-canvas)]/50'

@@ -698,7 +698,7 @@ export function DashboardApp() {
   }
 
   return (
-    <div data-space={activeSpace} className="min-h-screen pb-14 transition-colors">
+    <div data-space={activeSpace} className="space-theme-transition min-h-screen pb-14">
       <Header
         activeSpace={activeSpace}
         locale={locale}
@@ -711,9 +711,9 @@ export function DashboardApp() {
         onOpenSettings={() => setSettingsOpen(true)}
       />
 
-      <main className="mx-auto max-w-7xl space-y-5 px-4 pt-6 sm:px-6">
+      <main key={activeSpace} className="mx-auto max-w-7xl space-y-5 px-4 pt-6 sm:px-6">
         {/* Active space intro line */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="animate-rise flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-xl font-semibold tracking-tight text-primary-token">
               {t(locale, spaceDef.labelKey)}
@@ -725,7 +725,7 @@ export function DashboardApp() {
             <button
               type="button"
               onClick={() => void handleLaunchSpaceMode()}
-              className="inline-flex items-center gap-1.5 rounded-lg border accent-bg-soft px-3 py-1.5 text-xs font-medium transition-opacity hover:opacity-90"
+              className="btn-press inline-flex items-center gap-1.5 rounded-lg border accent-bg-soft px-3 py-1.5 text-xs font-medium hover:opacity-90"
             >
               <Rocket className="h-3.5 w-3.5" aria-hidden="true" />
               {t(locale, 'launchModeBtn', { space: t(locale, spaceDef.labelKey) })}
@@ -773,30 +773,34 @@ export function DashboardApp() {
           )}
 
         {/* Quick Bookmarks / Speed Dial per Space */}
-        <QuickBookmarksBar
-          locale={locale}
-          activeSpace={activeSpace}
-          bookmarks={state.quickBookmarks}
-          onAdd={handleAddQuickBookmark}
-          onRemove={handleRemoveQuickBookmark}
-          onOpen={(url) => void openUrlInNewTab(url, true)}
-        />
+        <div className="animate-rise-delay-1">
+          <QuickBookmarksBar
+            locale={locale}
+            activeSpace={activeSpace}
+            bookmarks={state.quickBookmarks}
+            onAdd={handleAddQuickBookmark}
+            onRemove={handleRemoveQuickBookmark}
+            onOpen={(url) => void openUrlInNewTab(url, true)}
+          />
+        </div>
 
         {/* Daily Focus + Pomodoro */}
-        <FocusWidget
-          locale={locale}
-          dailyFocus={state.dailyFocus}
-          pomodoro={state.pomodoro}
-          onUpdateFocusText={handleUpdateFocusText}
-          onToggleFocusDone={handleToggleFocusDone}
-          onPomodoroStart={handlePomodoroStart}
-          onPomodoroPause={handlePomodoroPause}
-          onPomodoroReset={handlePomodoroReset}
-          onPomodoroComplete={handlePomodoroComplete}
-        />
+        <div className="animate-rise-delay-2">
+          <FocusWidget
+            locale={locale}
+            dailyFocus={state.dailyFocus}
+            pomodoro={state.pomodoro}
+            onUpdateFocusText={handleUpdateFocusText}
+            onToggleFocusDone={handleToggleFocusDone}
+            onPomodoroStart={handlePomodoroStart}
+            onPomodoroPause={handlePomodoroPause}
+            onPomodoroReset={handlePomodoroReset}
+            onPomodoroComplete={handlePomodoroComplete}
+          />
+        </div>
 
         {/* Main 2-column Bento layout */}
-        <div className="grid gap-5 lg:grid-cols-12">
+        <div className="animate-rise-delay-3 grid gap-5 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-8">
             <TabManagerPanel
               locale={locale}
