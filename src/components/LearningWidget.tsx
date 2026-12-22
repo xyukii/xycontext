@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BookMarked, Flame, StickyNote, Plus, Trash2, ExternalLink } from 'lucide-react';
+import { SPACES } from '../core/defaults';
 import { t } from '../core/i18n';
 import { getDisplayStreak, getWeeklyCompletedCount } from '../core/streak';
 import { MarkdownNotes } from './MarkdownNotes';
@@ -8,8 +9,10 @@ import type { LearningItem, LearningStatus, Locale, SpaceId, StreakState } from 
 interface LearningWidgetProps {
   locale: Locale;
   activeSpace: SpaceId;
+  isUnified?: boolean;
   learningQueue: LearningItem[];
   note: string;
+  notes: Record<SpaceId, string>;
   streak: StreakState;
   onAddLearningItem: (title: string, url?: string) => void;
   onUpdateLearningStatus: (id: string, status: LearningStatus) => void;
@@ -28,8 +31,10 @@ const SPACE_LABEL_KEY: Record<SpaceId, 'spaceKuliah' | 'spaceKerja' | 'spaceBela
 export function LearningWidget({
   locale,
   activeSpace,
+  isUnified = false,
   learningQueue,
   note,
+  notes,
   streak,
   onAddLearningItem,
   onUpdateLearningStatus,
@@ -44,8 +49,7 @@ export function LearningWidget({
   const displayStreak = getDisplayStreak(streak);
   const weeklyDone = getWeeklyCompletedCount(streak);
 
-  const items = learningQueue
-    .filter((i) => i.spaceId === activeSpace)
+  const items = (isUnified ? learningQueue : learningQueue.filter((i) => i.spaceId === activeSpace))
     .filter((i) => (filter === 'all' ? true : i.status === filter));
 
   function handleAdd(e: React.FormEvent) {
@@ -140,7 +144,12 @@ export function LearningWidget({
           ) : (
             items.map((item) => (
               <li key={item.id} className="flex items-center justify-between gap-2 py-2">
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 flex items-center gap-2">
+                  {isUnified && (
+                    <span className="shrink-0 rounded surface-muted px-1.5 py-0.5 text-[10px] font-medium uppercase text-muted-token">
+                      {item.spaceId}
+                    </span>
+                  )}
                   {item.url ? (
                     <button
                       type="button"
@@ -194,7 +203,7 @@ export function LearningWidget({
         </ul>
       </section>
 
-      {/* Quick Notes per Space */}
+      {/* Quick Notes per Space (2x2 grid in Unified mode) */}
       <section className="surface-card rounded-2xl p-5" aria-labelledby="notes-heading">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -205,14 +214,38 @@ export function LearningWidget({
           </div>
           <span className="text-[11px] text-muted-token">{t(locale, 'notesSaved')}</span>
         </div>
-        <MarkdownNotes
-          locale={locale}
-          value={note}
-          placeholder={t(locale, 'notesPlaceholder', {
-            space: t(locale, SPACE_LABEL_KEY[activeSpace]),
-          })}
-          onChange={(val) => onUpdateNote(activeSpace, val)}
-        />
+        {isUnified ? (
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            {SPACES.map((sp) => (
+              <div
+                key={sp.id}
+                data-space={sp.id}
+                className="rounded-xl border border-subtle-token bg-[var(--bg-canvas)]/50 p-3"
+              >
+                <span className="inline-flex items-center rounded-md border accent-bg-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
+                  {t(locale, sp.labelKey)}
+                </span>
+                <MarkdownNotes
+                  locale={locale}
+                  value={notes[sp.id]}
+                  placeholder={t(locale, 'notesPlaceholder', {
+                    space: t(locale, sp.labelKey),
+                  })}
+                  onChange={(val) => onUpdateNote(sp.id, val)}
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <MarkdownNotes
+            locale={locale}
+            value={note}
+            placeholder={t(locale, 'notesPlaceholder', {
+              space: t(locale, SPACE_LABEL_KEY[activeSpace]),
+            })}
+            onChange={(val) => onUpdateNote(activeSpace, val)}
+          />
+        )}
       </section>
     </div>
   );

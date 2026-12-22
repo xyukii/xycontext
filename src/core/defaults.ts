@@ -78,6 +78,7 @@ export function createDefaultState(): AppState {
     settings: {
       locale: 'id',
       theme: 'system',
+      workspaceMode: 'split',
       pomodoroFocusMinutes: 25,
       pomodoroShortBreakMinutes: 5,
       pomodoroLongBreakMinutes: 15,
@@ -326,6 +327,7 @@ export function createSampleState(locale: 'id' | 'en' = 'id'): AppState {
     settings: {
       locale,
       theme: 'system',
+      workspaceMode: 'split',
       pomodoroFocusMinutes: 25,
       pomodoroShortBreakMinutes: 5,
       pomodoroLongBreakMinutes: 15,

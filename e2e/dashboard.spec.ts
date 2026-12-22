@@ -178,4 +178,28 @@ test.describe('XYContext Dashboard E2E QA', () => {
     await page.getByRole('button', { name: /Mulai Mode Kerja/ }).click();
     await expect(page.getByText(/Mode Kerja aktif/)).toBeVisible();
   });
+
+  test('switches between Split and Unified (Semua) Workspace Mode', async ({ page }) => {
+    await page.goto('/newtab.html');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+
+    await page.getByRole('button', { name: 'Muat Contoh Data' }).click();
+
+    // Switch to Unified mode via Header "Semua" button
+    await page.getByRole('navigation', { name: 'Context Spaces' }).getByRole('button', { name: 'Semua', exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Semua Workspace' })).toBeVisible();
+
+    // Sessions from multiple spaces appear together
+    await expect(page.getByRole('heading', { name: 'Riset Skripsi — Bab 2' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Sprint Planning & Repo' })).toBeVisible();
+
+    // All 4 space note editors appear in 2x2 grid
+    await expect(page.locator('textarea')).toHaveCount(4);
+
+    // Switch back to Split mode via Kuliah button
+    await page.getByRole('button', { name: 'Kuliah', exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Kuliah' })).toBeVisible();
+    await expect(page.locator('textarea')).toHaveCount(1);
+  });
 });

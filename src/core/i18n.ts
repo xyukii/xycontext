@@ -78,6 +78,14 @@ export const messages = {
     staleBadge: '{n}+ hari',
     moveToSpace: 'Pindah ke space',
     movedSessionToast: 'Sesi dipindahkan ke {space}.',
+    // v1.3 Unified Workspace Mode
+    spaceAll: 'Semua',
+    spaceAllTitle: 'Semua Workspace',
+    spaceAllDesc: 'Gabungan Kuliah, Kerja, Belajar, dan Umum dalam satu tampilan.',
+    workspaceModeLabel: 'Mode Workspace',
+    workspaceModeSplit: 'Terpisah',
+    workspaceModeUnified: 'Disatukan',
+    unifiedDefaultNote: 'Item baru di mode Semua otomatis masuk ke Umum.',
 
     // Daily Focus & Pomodoro
     dailyFocusTitle: 'Fokus Hari Ini',
@@ -236,6 +244,13 @@ export const messages = {
     staleBadge: '{n}+ days',
     moveToSpace: 'Move to space',
     movedSessionToast: 'Session moved to {space}.',
+    spaceAll: 'All',
+    spaceAllTitle: 'All Workspaces',
+    spaceAllDesc: 'University, Work, Learning, and General combined in one view.',
+    workspaceModeLabel: 'Workspace Mode',
+    workspaceModeSplit: 'Split',
+    workspaceModeUnified: 'Unified',
+    unifiedDefaultNote: 'New items added in All mode go to General by default.',
 
     dailyFocusTitle: 'Daily Focus',
     dailyFocusSubtitle: 'Top 3 priorities across contexts',

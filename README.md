@@ -10,7 +10,7 @@
 [![React 19](https://img.shields.io/badge/React-19-0ea5e9?style=flat-square&logo=react&logoColor=white)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
 [![Local First](https://img.shields.io/badge/Privacy-100%25_Local-059669?style=flat-square)](PRIVACY.md)
-[![Version](https://img.shields.io/badge/version-1.2.0-d97706?style=flat-square)](CHROMEWEBSTORE.md)
+[![Version](https://img.shields.io/badge/version-1.3.0-d97706?style=flat-square)](CHROMEWEBSTORE.md)
 
 [Fitur](#-fitur-utama) · [Shortcut](#-shortcut-keyboard) · [Memasang di Chrome](#-memasang-di-chrome-load-unpacked) · [Pengembangan & QA](#-pengembangan-qa--qc) · [Privasi](#-privasi--keamanan) · [Roadmap](#-roadmap)
 
@@ -51,6 +51,7 @@ Aktivitas yang bercabang antara **kuliah**, **kerja**, dan **belajar skill baru*
 | --- | --- |
 | `Ctrl+K` / `Cmd+K` | Buka Command Palette |
 | `Alt+Shift+S` | *(Global)* Simpan & tutup semua tab aktif ke space saat ini |
+| `Alt+0` | Pindah ke mode **Semua Workspace** (disatukan) |
 | `Alt+1` | Pindah ke space **Kuliah** |
 | `Alt+2` | Pindah ke space **Kerja** |
 | `Alt+3` | Pindah ke space **Belajar** |
@@ -148,7 +149,7 @@ Tidak ada `host_permissions` (`<all_urls>`). Detail lengkap tersedia di [PRIVACY
 ## Publish ke Chrome Web Store
 
 - Checklist lengkap, copy listing, dan justifikasi izin: [CHROMEWEBSTORE.md](./CHROMEWEBSTORE.md)
-- Output paket siap upload: `release/xycontext-v1.2.0.zip` (dihasilkan oleh `npm run package`)
+- Output paket siap upload: `release/xycontext-v1.3.0.zip` (dihasilkan oleh `npm run package`)
 - Generator screenshot Chrome Web Store (`1280×800`): `npm run screenshots`
 
 ---

@@ -23,6 +23,7 @@ import type { Locale, SpaceId, TabSession } from '../core/types';
 interface TabManagerPanelProps {
   locale: Locale;
   activeSpace: SpaceId;
+  isUnified?: boolean;
   sessions: TabSession[];
   onSaveAndCollapse: (customTitle: string) => void;
   onAddManualTab: (url: string, title: string, sessionTitle?: string) => void;
@@ -47,6 +48,7 @@ function getStaleDays(isoDate: string): number {
 export function TabManagerPanel({
   locale,
   activeSpace,
+  isUnified = false,
   sessions,
   onSaveAndCollapse,
   onAddManualTab,
@@ -71,9 +73,9 @@ export function TabManagerPanel({
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
   const confirmDialogRef = useRef<HTMLDialogElement>(null);
 
-  const spaceSessions = sessions
-    .filter((s) => s.spaceId === activeSpace)
-    .sort((a, b) => Number(b.locked) - Number(a.locked) || b.updatedAt.localeCompare(a.updatedAt));
+  const spaceSessions = (
+    isUnified ? sessions : sessions.filter((s) => s.spaceId === activeSpace)
+  ).sort((a, b) => Number(b.locked) - Number(a.locked) || b.updatedAt.localeCompare(a.updatedAt));
 
   function handleSaveClick() {
     onSaveAndCollapse(sessionTitle);

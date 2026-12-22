@@ -1,14 +1,24 @@
 import { useEffect, useState } from 'react';
-import { GraduationCap, Briefcase, BookOpen, Compass, Search, Settings } from 'lucide-react';
+import {
+  GraduationCap,
+  Briefcase,
+  BookOpen,
+  Compass,
+  LayoutGrid,
+  Search,
+  Settings,
+} from 'lucide-react';
 import { SPACES } from '../core/defaults';
 import { t } from '../core/i18n';
-import type { Locale, SpaceId } from '../core/types';
+import type { Locale, SpaceId, WorkspaceMode } from '../core/types';
 
 interface HeaderProps {
   activeSpace: SpaceId;
+  workspaceMode: WorkspaceMode;
   locale: Locale;
   openTabsCount: number;
   onSelectSpace: (space: SpaceId) => void;
+  onSelectUnified: () => void;
   onOpenPalette: () => void;
   onOpenSettings: () => void;
 }
@@ -22,12 +32,15 @@ const SPACE_ICONS = {
 
 export function Header({
   activeSpace,
+  workspaceMode,
   locale,
   openTabsCount,
   onSelectSpace,
+  onSelectUnified,
   onOpenPalette,
   onOpenSettings,
 }: HeaderProps) {
+  const isUnified = workspaceMode === 'unified';
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
@@ -69,11 +82,29 @@ export function Header({
         {/* Context Space Switcher */}
         <nav
           aria-label="Context Spaces"
-          className="flex items-center gap-1 rounded-xl border border-subtle-token surface-muted p-1"
+          className="flex flex-wrap items-center gap-1 rounded-xl border border-subtle-token surface-muted p-1"
         >
+          <button
+            type="button"
+            aria-pressed={isUnified}
+            onClick={onSelectUnified}
+            title={`${t(locale, 'spaceAllTitle')} (Alt+0)`}
+            className={`btn-press flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium ${
+              isUnified
+                ? 'surface-card text-primary-token border border-strong-token shadow-sm'
+                : 'border border-transparent text-secondary-token hover-surface'
+            }`}
+          >
+            <LayoutGrid
+              className={`h-3.5 w-3.5 ${isUnified ? 'accent-text' : ''}`}
+              aria-hidden="true"
+            />
+            <span>{t(locale, 'spaceAll')}</span>
+          </button>
+          <span className="mx-0.5 h-4 w-px bg-[var(--border-subtle)]" aria-hidden="true" />
           {SPACES.map((space) => {
             const Icon = SPACE_ICONS[space.id];
-            const isActive = activeSpace === space.id;
+            const isActive = !isUnified && activeSpace === space.id;
             return (
               <button
                 key={space.id}

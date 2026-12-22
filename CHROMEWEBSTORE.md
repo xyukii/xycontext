@@ -109,6 +109,7 @@ https://github.com/xyukii/xycontext
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 1.3.0 | 2026-12-23 | Added Unified Workspace Mode ("Semua" / "All", shortcut Alt+0) to combine all 4 spaces (Quick Bookmarks, Tab Sessions, Learning Queue, and 2x2 Markdown Notes grid) with seamless toggle back to Split mode in header or Settings. | Draft |
 | 1.2.0 | 2026-12-23 | Added Markdown Quick Notes (interactive checklists & copyable code blocks), Launch Mode per Space, Global Shortcut (Alt+Shift+S), Weekly Insights card, drag-and-drop tabs between sessions, move session across Spaces, stale tab age badge (30+ days), and automated CWS screenshot generator. | Draft |
 | 1.1.0 | 2026-12-23 | Added Quick Bookmarks (Speed Dial) per Space, inline session rename, Copy as Markdown, real tab favicons, right-click Context Menu ("Simpan ke XYContext"), and Onboarding sample data loader for easy trial & screenshots. | Draft |
 | 1.0.0 | 2026-12-22 | Initial release: 4 Context Spaces, OneTab-style Tab Manager, Daily Top 3 + Pomodoro, Learning Queue + Notes + Streak, Deadlines + Schedule, Ctrl+K Command Palette, ID/EN i18n, System/Light/Dark theme, JSON Export/Import backup. | Draft |

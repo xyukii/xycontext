@@ -96,6 +96,7 @@ export function normalizeLoadedState(raw: unknown): AppState {
     settings: {
       ...fallback.settings,
       ...(obj.settings ?? {}),
+      workspaceMode: obj.settings?.workspaceMode === 'unified' ? 'unified' : 'split',
     },
   };
 }

@@ -1,6 +1,7 @@
 export type SpaceId = 'kuliah' | 'kerja' | 'belajar' | 'umum';
 export type Locale = 'id' | 'en';
 export type ThemePreference = 'system' | 'light' | 'dark';
+export type WorkspaceMode = 'split' | 'unified';
 export type LearningStatus = 'todo' | 'learning' | 'done';
 export type PomodoroPhase = 'focus' | 'shortBreak' | 'longBreak';
 
@@ -96,6 +97,7 @@ export interface QuickBookmark {
 export interface SettingsState {
   locale: Locale;
   theme: ThemePreference;
+  workspaceMode: WorkspaceMode;
   pomodoroFocusMinutes: number;
   pomodoroShortBreakMinutes: number;
   pomodoroLongBreakMinutes: number;

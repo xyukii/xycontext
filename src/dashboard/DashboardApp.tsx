@@ -110,7 +110,7 @@ export function DashboardApp() {
     };
   }, []);
 
-  // Keyboard shortcuts: Ctrl+K / Cmd+K for Command Palette, Alt+1..4 for Spaces
+  // Keyboard shortcuts: Ctrl+K / Cmd+K for Command Palette, Alt+0 for All Workspaces, Alt+1..4 for Spaces
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -120,10 +120,22 @@ export function DashboardApp() {
         return;
       }
       if (e.altKey && !e.ctrlKey && !e.metaKey) {
+        if (e.key === '0') {
+          e.preventDefault();
+          persist((prev) => ({
+            ...prev,
+            settings: { ...prev.settings, workspaceMode: 'unified' },
+          }));
+          return;
+        }
         const idx = ['1', '2', '3', '4'].indexOf(e.key);
         if (idx >= 0 && SPACES[idx]) {
           e.preventDefault();
-          persist((prev) => ({ ...prev, activeSpace: SPACES[idx].id }));
+          persist((prev) => ({
+            ...prev,
+            activeSpace: SPACES[idx].id,
+            settings: { ...prev.settings, workspaceMode: 'split' },
+          }));
         }
       }
     }
@@ -133,21 +145,35 @@ export function DashboardApp() {
 
   const locale = state.settings.locale;
   const activeSpace = state.activeSpace;
+  const workspaceMode = state.settings.workspaceMode;
+  const isUnified = workspaceMode === 'unified';
+  const targetWriteSpace: SpaceId = isUnified ? 'umum' : activeSpace;
   const spaceDef = SPACES.find((s) => s.id === activeSpace) ?? SPACES[0];
 
-  // Handlers: Spaces
+  // Handlers: Spaces & Unified Mode
   const handleSelectSpace = useCallback(
     (space: SpaceId) => {
-      persist((prev) => ({ ...prev, activeSpace: space }));
+      persist((prev) => ({
+        ...prev,
+        activeSpace: space,
+        settings: { ...prev.settings, workspaceMode: 'split' },
+      }));
     },
     [persist],
   );
+
+  const handleSelectUnified = useCallback(() => {
+    persist((prev) => ({
+      ...prev,
+      settings: { ...prev.settings, workspaceMode: 'unified' },
+    }));
+  }, [persist]);
 
   // Handlers: Tab Manager
   const handleSaveAndCollapse = useCallback(
     async (customTitle: string) => {
       const { session, duplicatesRemoved } = await saveAndCollapseCurrentWindow(
-        activeSpace,
+        targetWriteSpace,
         customTitle,
         true,
       );
@@ -163,7 +189,8 @@ export function DashboardApp() {
           totalTabsSaved: prev.weeklyStats.totalTabsSaved + session.tabs.length,
         },
       }));
-      const spaceName = t(locale, spaceDef.labelKey);
+      const targetDef = SPACES.find((s) => s.id === targetWriteSpace) ?? spaceDef;
+      const spaceName = t(locale, targetDef.labelKey);
       const baseMsg = t(locale, 'sessionSavedToast', { n: session.tabs.length, space: spaceName });
       const extra =
         duplicatesRemoved > 0
@@ -173,7 +200,7 @@ export function DashboardApp() {
       const tabs = await queryOpenTabsInCurrentWindow();
       setOpenTabs(tabs);
     },
-    [activeSpace, locale, spaceDef.labelKey, persist, showToast],
+    [targetWriteSpace, locale, spaceDef, persist, showToast],
   );
 
   const handleAddManualTab = useCallback(
@@ -186,7 +213,8 @@ export function DashboardApp() {
         savedAt: now,
       };
       persist((prev) => {
-        const existing = prev.sessions.find((s) => s.spaceId === prev.activeSpace && !s.locked);
+        const writeSpace: SpaceId = prev.settings.workspaceMode === 'unified' ? 'umum' : prev.activeSpace;
+        const existing = prev.sessions.find((s) => s.spaceId === writeSpace && !s.locked);
         if (existing) {
           return {
             ...prev,
@@ -199,7 +227,7 @@ export function DashboardApp() {
         }
         const created: TabSession = {
           id: createId('sess'),
-          spaceId: prev.activeSpace,
+          spaceId: writeSpace,
           title:
             customSessionTitle ||
             new Date().toLocaleDateString(locale === 'id' ? 'id-ID' : 'en-US', {
@@ -301,7 +329,7 @@ export function DashboardApp() {
       const targetDef = SPACES.find((s) => s.id === targetSpace);
       persist((prev) => ({
         ...prev,
-        activeSpace: targetSpace,
+        activeSpace: prev.settings.workspaceMode === 'unified' ? prev.activeSpace : targetSpace,
         sessions: prev.sessions.map((s) =>
           s.id === sessionId
             ? { ...s, spaceId: targetSpace, updatedAt: new Date().toISOString() }
@@ -351,18 +379,20 @@ export function DashboardApp() {
   );
 
   const handleLaunchSpaceMode = useCallback(async () => {
-    const lockedSessions = state.sessions.filter((s) => s.spaceId === activeSpace && s.locked);
+    const lockedSessions = isUnified
+      ? state.sessions.filter((s) => s.locked)
+      : state.sessions.filter((s) => s.spaceId === activeSpace && s.locked);
     const tabsToOpen = lockedSessions.flatMap((s) => s.tabs);
     for (const tab of tabsToOpen) {
       await openUrlInNewTab(tab.url, false);
     }
-    const spaceName = t(locale, spaceDef.labelKey);
+    const spaceName = isUnified ? t(locale, 'spaceAllTitle') : t(locale, spaceDef.labelKey);
     if (tabsToOpen.length > 0) {
       showToast(t(locale, 'launchModeToast', { space: spaceName, n: tabsToOpen.length }), 'success');
     } else {
       showToast(t(locale, 'launchModeEmptyToast', { space: spaceName }), 'info');
     }
-  }, [activeSpace, locale, spaceDef.labelKey, state.sessions, showToast]);
+  }, [activeSpace, isUnified, locale, spaceDef.labelKey, state.sessions, showToast]);
 
   const handleCopySessionMarkdown = useCallback(
     async (session: TabSession) => {
@@ -384,7 +414,12 @@ export function DashboardApp() {
         ...prev,
         quickBookmarks: [
           ...prev.quickBookmarks,
-          { id: createId('qb'), spaceId: prev.activeSpace, title, url },
+          {
+            id: createId('qb'),
+            spaceId: prev.settings.workspaceMode === 'unified' ? 'umum' : prev.activeSpace,
+            title,
+            url,
+          },
         ],
       }));
     },
@@ -511,7 +546,7 @@ export function DashboardApp() {
         learningQueue: [
           {
             id: createId('learn'),
-            spaceId: prev.activeSpace,
+            spaceId: prev.settings.workspaceMode === 'unified' ? 'umum' : prev.activeSpace,
             title,
             url,
             status: 'todo',
@@ -574,7 +609,13 @@ export function DashboardApp() {
         ...prev,
         deadlines: [
           ...prev.deadlines,
-          { id: createId('dl'), spaceId: prev.activeSpace, title, dueDate, done: false },
+          {
+            id: createId('dl'),
+            spaceId: prev.settings.workspaceMode === 'unified' ? 'umum' : prev.activeSpace,
+            title,
+            dueDate,
+            done: false,
+          },
         ],
       }));
     },
@@ -609,7 +650,7 @@ export function DashboardApp() {
           ...prev.schedule,
           {
             id: createId('sch'),
-            spaceId: prev.activeSpace,
+            spaceId: prev.settings.workspaceMode === 'unified' ? 'umum' : prev.activeSpace,
             time,
             title,
             done: false,
@@ -698,12 +739,14 @@ export function DashboardApp() {
   }
 
   return (
-    <div data-space={activeSpace} className="space-theme-transition min-h-screen pb-14">
+    <div data-space={isUnified ? 'umum' : activeSpace} className="space-theme-transition min-h-screen pb-14">
       <Header
         activeSpace={activeSpace}
+        workspaceMode={workspaceMode}
         locale={locale}
         openTabsCount={openTabs.length}
         onSelectSpace={handleSelectSpace}
+        onSelectUnified={handleSelectUnified}
         onOpenPalette={() => {
           void queryOpenTabsInCurrentWindow().then(setOpenTabs);
           setPaletteOpen(true);
@@ -711,14 +754,18 @@ export function DashboardApp() {
         onOpenSettings={() => setSettingsOpen(true)}
       />
 
-      <main key={activeSpace} className="mx-auto max-w-7xl space-y-5 px-4 pt-6 sm:px-6">
+      <main key={isUnified ? 'unified' : activeSpace} className="mx-auto max-w-7xl space-y-5 px-4 pt-6 sm:px-6">
         {/* Active space intro line */}
         <div className="animate-rise flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-xl font-semibold tracking-tight text-primary-token">
-              {t(locale, spaceDef.labelKey)}
+              {isUnified ? t(locale, 'spaceAllTitle') : t(locale, spaceDef.labelKey)}
             </h1>
-            <p className="mt-0.5 text-xs text-secondary-token">{t(locale, spaceDef.descKey)}</p>
+            <p className="mt-0.5 text-xs text-secondary-token">
+              {isUnified
+                ? `${t(locale, 'spaceAllDesc')} ${t(locale, 'unifiedDefaultNote')}`
+                : t(locale, spaceDef.descKey)}
+            </p>
           </div>
           <div className="flex items-center gap-3">
             <p className="hidden text-[11px] text-muted-token md:block">{t(locale, 'tagline')}</p>
@@ -728,7 +775,9 @@ export function DashboardApp() {
               className="btn-press inline-flex items-center gap-1.5 rounded-lg border accent-bg-soft px-3 py-1.5 text-xs font-medium hover:opacity-90"
             >
               <Rocket className="h-3.5 w-3.5" aria-hidden="true" />
-              {t(locale, 'launchModeBtn', { space: t(locale, spaceDef.labelKey) })}
+              {t(locale, 'launchModeBtn', {
+                space: isUnified ? t(locale, 'spaceAll') : t(locale, spaceDef.labelKey),
+              })}
             </button>
           </div>
         </div>
@@ -777,6 +826,7 @@ export function DashboardApp() {
           <QuickBookmarksBar
             locale={locale}
             activeSpace={activeSpace}
+            isUnified={isUnified}
             bookmarks={state.quickBookmarks}
             onAdd={handleAddQuickBookmark}
             onRemove={handleRemoveQuickBookmark}
@@ -805,6 +855,7 @@ export function DashboardApp() {
             <TabManagerPanel
               locale={locale}
               activeSpace={activeSpace}
+              isUnified={isUnified}
               sessions={state.sessions}
               onSaveAndCollapse={handleSaveAndCollapse}
               onAddManualTab={handleAddManualTab}
@@ -823,8 +874,10 @@ export function DashboardApp() {
             <LearningWidget
               locale={locale}
               activeSpace={activeSpace}
+              isUnified={isUnified}
               learningQueue={state.learningQueue}
               note={state.notes[activeSpace]}
+              notes={state.notes}
               streak={state.streak}
               onAddLearningItem={handleAddLearningItem}
               onUpdateLearningStatus={handleUpdateLearningStatus}

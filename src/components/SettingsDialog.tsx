@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Download, Upload, Trash2, X, Sparkles } from 'lucide-react';
 import { t } from '../core/i18n';
-import type { Locale, SettingsState, ThemePreference } from '../core/types';
+import type { Locale, SettingsState, ThemePreference, WorkspaceMode } from '../core/types';
 
 interface SettingsDialogProps {
   open: boolean;
@@ -126,6 +126,32 @@ export function SettingsDialog({
                   onClick={() => onUpdateSettings({ theme: value })}
                   className={`rounded-lg border px-3 py-1.5 font-medium transition-colors ${
                     settings.theme === value
+                      ? 'accent-bg-soft'
+                      : 'border-subtle-token surface-muted text-secondary-token hover-surface'
+                  }`}
+                >
+                  {t(locale, key)}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Workspace Mode (Split vs Unified) */}
+          <div>
+            <p className="font-medium text-primary-token">{t(locale, 'workspaceModeLabel')}</p>
+            <div className="mt-2 flex gap-2">
+              {(
+                [
+                  ['split', 'workspaceModeSplit'],
+                  ['unified', 'workspaceModeUnified'],
+                ] as Array<[WorkspaceMode, 'workspaceModeSplit' | 'workspaceModeUnified']>
+              ).map(([mode, key]) => (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => onUpdateSettings({ workspaceMode: mode })}
+                  className={`rounded-lg border px-3 py-1.5 font-medium transition-colors ${
+                    settings.workspaceMode === mode
                       ? 'accent-bg-soft'
                       : 'border-subtle-token surface-muted text-secondary-token hover-surface'
                   }`}

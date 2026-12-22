@@ -8,6 +8,7 @@ import type { Locale, QuickBookmark, SpaceId } from '../core/types';
 interface QuickBookmarksBarProps {
   locale: Locale;
   activeSpace: SpaceId;
+  isUnified?: boolean;
   bookmarks: QuickBookmark[];
   onAdd: (title: string, url: string) => void;
   onRemove: (id: string) => void;
@@ -17,6 +18,7 @@ interface QuickBookmarksBarProps {
 export function QuickBookmarksBar({
   locale,
   activeSpace,
+  isUnified = false,
   bookmarks,
   onAdd,
   onRemove,
@@ -26,7 +28,7 @@ export function QuickBookmarksBar({
   const [title, setTitle] = useState('');
   const [url, setUrl] = useState('');
 
-  const items = bookmarks.filter((b) => b.spaceId === activeSpace);
+  const items = isUnified ? bookmarks : bookmarks.filter((b) => b.spaceId === activeSpace);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -114,7 +116,7 @@ export function QuickBookmarksBar({
                     {item.title}
                   </span>
                   <span className="block truncate text-[10px] text-muted-token">
-                    {getDomainLabel(item.url)}
+                    {isUnified ? `${item.spaceId} · ${getDomainLabel(item.url)}` : getDomainLabel(item.url)}
                   </span>
                 </span>
               </button>
