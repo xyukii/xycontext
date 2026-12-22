@@ -1,0 +1,116 @@
+import { test, expect } from '@playwright/test';
+
+test.describe('XYContext Dashboard E2E QA', () => {
+  test('switches Context Spaces and isolates Quick Notes & Sessions', async ({ page }) => {
+    await page.goto('/newtab.html');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+
+    // Default space is Kuliah
+    await expect(page.getByRole('heading', { level: 1, name: 'Kuliah' })).toBeVisible();
+
+    const noteArea = page.locator('textarea');
+    await noteArea.fill('Catatan LMS Algoritma');
+
+    // Switch to Kerja
+    await page.getByRole('button', { name: 'Kerja' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Kerja' })).toBeVisible();
+    await expect(noteArea).toHaveValue('');
+    await noteArea.fill('Standup sprint backlog');
+
+    // Switch back to Kuliah — note persists
+    await page.getByRole('button', { name: 'Kuliah' }).click();
+    await expect(noteArea).toHaveValue('Catatan LMS Algoritma');
+  });
+
+  test('manages manual tab links, Lock, and duplicate badge', async ({ page }) => {
+    await page.goto('/newtab.html');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+
+    await page.getByRole('button', { name: 'Simpan tab manual' }).click();
+    await page.getByPlaceholder('https://... atau judul tautan').fill('https://example.com/paper');
+    await page.getByPlaceholder('Judul (opsional)').fill('Jurnal Skripsi');
+    await page.locator('form button[type="submit"]').first().click();
+
+    await expect(page.getByRole('main').getByText('Jurnal Skripsi')).toBeVisible();
+
+    // Add duplicate link
+    await page.getByRole('button', { name: 'Simpan tab manual' }).click();
+    await page.getByPlaceholder('https://... atau judul tautan').fill('https://example.com/paper#intro');
+    await page.getByPlaceholder('Judul (opsional)').fill('Jurnal Skripsi Dup');
+    await page.locator('form button[type="submit"]').first().click();
+
+    await expect(page.getByText('1 duplikat')).toBeVisible();
+    await page.getByText('1 duplikat').click();
+    await expect(page.getByText('1 duplikat')).toBeHidden();
+
+    // Lock session
+    await page.getByRole('button', { name: 'Kunci koleksi' }).click();
+    await expect(page.getByText('Terkunci')).toBeVisible();
+  });
+
+  test('supports Daily Top 3, Pomodoro, Learning Queue streak, Deadlines, and Ctrl+K', async ({ page }) => {
+    await page.goto('/newtab.html');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+
+    // Daily Focus
+    await page.getByPlaceholder('1 target kuliah hari ini...').fill('Revisi Bab 2');
+    await expect(page.getByPlaceholder('1 target kuliah hari ini...')).toHaveValue('Revisi Bab 2');
+
+    // Pomodoro start/pause
+    await page.getByRole('button', { name: 'Mulai' }).click();
+    await expect(page.getByRole('button', { name: 'Jeda' })).toBeVisible();
+    await page.getByRole('button', { name: 'Jeda' }).click();
+
+    // Learning queue & streak
+    await page.getByPlaceholder('Judul materi, artikel, atau video...').fill('Belajar TypeScript');
+    await page.locator('section:has(#learning-heading) button[type="submit"]').click();
+    await expect(page.getByRole('main').getByText('Belajar TypeScript')).toBeVisible();
+    await page.getByLabel('Status Belajar TypeScript').selectOption('done');
+    await expect(page.getByText('1 hari streak')).toBeVisible();
+
+    // Deadlines
+    await page.getByPlaceholder('Nama tugas atau deliverable...').fill('Submit Tugas Akhir');
+    await page.locator('section:has(#deadlines-heading) button[type="submit"]').click();
+    await expect(page.getByRole('main').getByText('Submit Tugas Akhir')).toBeVisible();
+
+    // Schedule today
+    await page.getByPlaceholder('Agenda atau kelas...').fill('Kelas Basis Data');
+    await page.locator('section:has(#schedule-heading) button[type="submit"]').click();
+    await expect(page.getByRole('main').getByText('Kelas Basis Data')).toBeVisible();
+
+    // Command Palette (Ctrl+K)
+    await page.keyboard.press('Control+k');
+    const palette = page.getByRole('dialog', { name: 'Command Palette' });
+    await expect(palette).toBeVisible();
+    await palette.getByPlaceholder(/Ketik untuk mencari/).fill('TypeScript');
+    await expect(palette.getByText('Belajar TypeScript')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(palette).toBeHidden();
+  });
+
+  test('switches language to English and theme to Dark in Settings', async ({ page }) => {
+    await page.goto('/newtab.html');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+
+    await page.getByRole('button', { name: 'Pengaturan' }).click();
+    const idDialog = page.getByRole('dialog', { name: 'Pengaturan' });
+    await expect(idDialog).toBeVisible();
+
+    await idDialog.getByRole('button', { name: 'English' }).click();
+    const enDialog = page.getByRole('dialog', { name: 'Settings' });
+    await expect(enDialog).toBeVisible();
+    await enDialog.getByRole('button', { name: 'Dark' }).click();
+
+    const colorScheme = await page
+      .locator('meta[name="color-scheme"]')
+      .getAttribute('content');
+    expect(colorScheme).toBe('dark');
+
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('heading', { level: 1, name: 'University' })).toBeVisible();
+  });
+});

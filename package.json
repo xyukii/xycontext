@@ -1,0 +1,37 @@
+{
+  "name": "xycontext",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "XYContext — Local-first Context Space Dashboard & Tab Session Manager (Manifest V3)",
+  "scripts": {
+    "dev": "vite",
+    "generate:icons": "node scripts/generate-icons.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build": "npm run generate:icons && tsc --noEmit && vite build",
+    "verify": "node scripts/verify-extension.mjs",
+    "test:e2e": "playwright test",
+    "package": "node scripts/package-cws.mjs",
+    "qa": "npm run build && npm run test && npm run verify && npm run test:e2e && npm run package"
+  },
+  "dependencies": {
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.0",
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/chrome": "^0.0.308",
+    "@types/node": "^22.13.4",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.7"
+  }
+}
