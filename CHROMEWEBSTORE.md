@@ -49,12 +49,12 @@ Indonesian (with English UI toggle)
 | Screenshot 1 [REQUIRED] | 1280×800 | ✅ Ready | `screenshots/dashboard-kuliah-light.png` |
 | Screenshot 2 [RECOMMENDED] | 1280×800 | ✅ Ready | `screenshots/command-palette-dark.png` |
 | Screenshot 3 [RECOMMENDED] | 1280×800 | ✅ Ready | `screenshots/workspace-kerja-dark.png` |
-| Small Promo Tile [RECOMMENDED] | 440×280 | ⬜ Optional | `screenshots/promo-small.png` |
+| Small Promo Tile [RECOMMENDED] | 440×280 | ✅ Ready | `screenshots/promo-small-440x280.png` |
 
 ### Screenshot Notes
 - Screenshot 1: Show the Dashboard in Light Mode with populated Kuliah Tab Sessions, Daily Top 3, Learning Queue streak, and Deadlines.
 - Screenshot 2: Show Dark Mode with the `Ctrl+K` Command Palette searching across open tabs, saved tabs, and bookmarks.
-- Screenshot 3: Show the toolbar popup alongside saved/locked Tab Sessions.
+- Screenshot 3: Show the Kerja Space in Dark Mode with Quick Bookmarks, Launch Mode, Tab Sessions, and Weekly Insights.
 
 ## Permissions Justification
 
@@ -84,7 +84,7 @@ XYContext operates 100% locally. No data is transmitted off-device, sold, or sha
 ## Privacy Policy
 
 **Privacy Policy URL** [REQUIRED]
-Host `PRIVACY.md` (for example on GitHub Pages or a public repository URL) and paste the live URL in the Chrome Developer Dashboard.
+https://github.com/xyukii/xycontext/blob/main/PRIVACY.md
 
 ## Distribution
 
@@ -94,13 +94,16 @@ Host `PRIVACY.md` (for example on GitHub Pages or a public repository URL) and p
 ## Developer Info
 
 **Publisher Name** [REQUIRED]
-*(Fill in before submission)*
+xyukii
 
 **Contact Email** [REQUIRED]
-*(Fill in before submission)*
+yukii@yukiisanctuary.my.id
 
 **Support URL / Email** [RECOMMENDED]
-*(Fill in GitHub Issues or support email)*
+https://github.com/xyukii/xycontext/issues
+
+**Homepage URL** [RECOMMENDED]
+https://github.com/xyukii/xycontext
 
 ## Version History
 

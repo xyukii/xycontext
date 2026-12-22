@@ -29,4 +29,4 @@ XYContext contains **no** analytics, **no** tracking scripts, **no** advertiseme
 You can export a copy of your data as JSON, import a backup, or permanently delete all stored data at any time from **Settings → Backup & Restore / Reset All Data**, or by uninstalling the extension.
 
 ## Contact
-If you have questions about this privacy policy, please open an issue on the project repository or contact the publisher listed on the Chrome Web Store page.
+If you have questions about this privacy policy, please email **yukii@yukiisanctuary.my.id** or open an issue at https://github.com/xyukii/xycontext/issues.
