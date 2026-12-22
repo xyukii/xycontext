@@ -60,7 +60,7 @@ test.describe('XYContext Dashboard E2E QA', () => {
     await expect(page.getByPlaceholder('1 target kuliah hari ini...')).toHaveValue('Revisi Bab 2');
 
     // Pomodoro start/pause
-    await page.getByRole('button', { name: 'Mulai' }).click();
+    await page.getByRole('button', { name: 'Mulai', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Jeda' })).toBeVisible();
     await page.getByRole('button', { name: 'Jeda' }).click();
 
@@ -112,5 +112,37 @@ test.describe('XYContext Dashboard E2E QA', () => {
 
     await page.keyboard.press('Escape');
     await expect(page.getByRole('heading', { level: 1, name: 'University' })).toBeVisible();
+  });
+
+  test('loads onboarding sample data, adds Quick Bookmark, and renames session inline', async ({
+    page,
+  }) => {
+    await page.goto('/newtab.html');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+
+    // Onboarding banner appears when empty
+    await expect(page.getByText('Selamat datang di XYContext')).toBeVisible();
+    await page.getByRole('button', { name: 'Muat Contoh Data' }).click();
+    await expect(page.getByRole('heading', { name: 'Riset Skripsi — Bab 2' })).toBeVisible();
+    await expect(page.getByRole('main').getByText('Google Scholar')).toBeVisible();
+
+    // Add a Quick Bookmark
+    await page.getByRole('button', { name: 'Tambah Pintasan' }).click();
+    await page.getByPlaceholder('Nama, mis. GitHub').fill('SIAKAD');
+    await page.getByPlaceholder('https://...').fill('https://siakad.example.ac.id');
+    await page.locator('section:has(#speed-dial-heading) button[type="submit"]').click();
+    await expect(page.getByRole('main').getByText('SIAKAD', { exact: true })).toBeVisible();
+
+    // Inline rename session
+    await page.getByRole('button', { name: 'Riset Skripsi — Bab 2' }).click();
+    const renameInput = page.getByLabel('Ubah nama sesi');
+    await renameInput.fill('Skripsi Final');
+    await page.getByRole('button', { name: 'Simpan nama' }).click();
+    await expect(page.getByRole('heading', { name: 'Skripsi Final' })).toBeVisible();
+
+    // Copy as Markdown button clickable without error
+    await page.getByRole('button', { name: 'Salin Markdown' }).click();
+    await expect(page.getByText('Daftar tab disalin sebagai Markdown.')).toBeVisible();
   });
 });

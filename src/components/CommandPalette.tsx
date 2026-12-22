@@ -109,6 +109,23 @@ export function CommandPalette({
       }
     }
 
+    // Quick Bookmarks (Speed Dial)
+    for (const qb of state.quickBookmarks) {
+      if (match(qb.title, qb.url, qb.spaceId)) {
+        results.push({
+          id: `qb:${qb.id}`,
+          group: t(locale, 'speedDialTitle'),
+          title: qb.title,
+          subtitle: `${qb.spaceId} · ${getDomainLabel(qb.url)}`,
+          kind: 'bookmark',
+          action: () => {
+            onOpenUrl(qb.url);
+            onClose();
+          },
+        });
+      }
+    }
+
     // Open tabs
     for (const tab of openTabs) {
       if (match(tab.title, tab.url)) {

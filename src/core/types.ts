@@ -85,18 +85,28 @@ export interface ScheduleItem {
   date: string; // YYYY-MM-DD
 }
 
+export interface QuickBookmark {
+  id: string;
+  spaceId: SpaceId;
+  title: string;
+  url: string;
+  favIconUrl?: string;
+}
+
 export interface SettingsState {
   locale: Locale;
   theme: ThemePreference;
   pomodoroFocusMinutes: number;
   pomodoroShortBreakMinutes: number;
   pomodoroLongBreakMinutes: number;
+  onboardingDismissed?: boolean;
 }
 
 export interface AppState {
   version: number;
   activeSpace: SpaceId;
   sessions: TabSession[];
+  quickBookmarks: QuickBookmark[];
   dailyFocus: DailyFocusState;
   pomodoro: PomodoroState;
   learningQueue: LearningItem[];

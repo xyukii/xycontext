@@ -1,8 +1,72 @@
-import { APP_STATE_KEY, createDefaultState } from '../core/defaults';
+import { APP_STATE_KEY, createDefaultState, createId } from '../core/defaults';
 import { completePomodoroPhase } from '../core/pomodoro';
 import { normalizeLoadedState } from '../core/storage';
+import { getDomainLabel, isSaveableUrl } from '../core/tabs';
+import type { SpaceId } from '../core/types';
 
 const POMODORO_ALARM = 'xycontext_pomodoro_end';
+
+const MENU_ROOT = 'xycontext_root';
+const MENU_SAVE_LEARNING = 'xycontext_save_learning';
+const MENU_SAVE_SPACES: Array<{ id: string; spaceId: SpaceId; label: string }> = [
+  { id: 'xycontext_save_kuliah', spaceId: 'kuliah', label: 'Simpan ke Tab Session: Kuliah' },
+  { id: 'xycontext_save_kerja', spaceId: 'kerja', label: 'Simpan ke Tab Session: Kerja' },
+  { id: 'xycontext_save_belajar', spaceId: 'belajar', label: 'Simpan ke Tab Session: Belajar' },
+  { id: 'xycontext_save_umum', spaceId: 'umum', label: 'Simpan ke Tab Session: Umum' },
+];
+
+function setupContextMenus() {
+  chrome.contextMenus.removeAll(() => {
+    chrome.contextMenus.create({
+      id: MENU_ROOT,
+      title: 'Simpan ke XYContext',
+      contexts: ['page', 'link'],
+    });
+    chrome.contextMenus.create({
+      id: MENU_SAVE_LEARNING,
+      parentId: MENU_ROOT,
+      title: 'Tambah ke Learning Queue',
+      contexts: ['page', 'link'],
+    });
+    chrome.contextMenus.create({
+      id: 'xycontext_sep',
+      parentId: MENU_ROOT,
+      type: 'separator',
+      contexts: ['page', 'link'],
+    });
+    for (const item of MENU_SAVE_SPACES) {
+      chrome.contextMenus.create({
+        id: item.id,
+        parentId: MENU_ROOT,
+        title: item.label,
+        contexts: ['page', 'link'],
+      });
+    }
+  });
+}
+
+async function flashBadge(text: string, color = '#4f46e5') {
+  try {
+    await chrome.action.setBadgeText({ text });
+    await chrome.action.setBadgeBackgroundColor({ color });
+    chrome.alarms.create('xycontext_clear_badge', { when: Date.now() + 2000 });
+  } catch {
+    // Ignore badge errors
+  }
+}
+
+async function showConfirmation(title: string, message: string) {
+  try {
+    await chrome.notifications.create(`xyctx_${Date.now()}`, {
+      type: 'basic',
+      iconUrl: chrome.runtime.getURL('icons/icon-128.png'),
+      title,
+      message,
+    });
+  } catch {
+    // Ignore notification errors
+  }
+}
 
 // Top-level listeners required by Manifest V3 ephemeral service workers
 chrome.runtime.onInstalled.addListener(async (details) => {
@@ -11,6 +75,85 @@ chrome.runtime.onInstalled.addListener(async (details) => {
     if (!existing[APP_STATE_KEY]) {
       await chrome.storage.local.set({ [APP_STATE_KEY]: createDefaultState() });
     }
+  }
+  setupContextMenus();
+});
+
+chrome.contextMenus.onClicked.addListener(async (info, tab) => {
+  const targetUrl = info.linkUrl || info.pageUrl || tab?.url;
+  if (!isSaveableUrl(targetUrl)) {
+    await showConfirmation('XYContext', 'Halaman ini tidak dapat disimpan.');
+    return;
+  }
+  const title = (tab?.title && !info.linkUrl ? tab.title : getDomainLabel(targetUrl)).trim();
+  const favIconUrl = !info.linkUrl ? tab?.favIconUrl : undefined;
+
+  const raw = await chrome.storage.local.get(APP_STATE_KEY);
+  const state = normalizeLoadedState(raw[APP_STATE_KEY]);
+  const isId = state.settings.locale === 'id';
+
+  if (info.menuItemId === MENU_SAVE_LEARNING) {
+    const next = {
+      ...state,
+      learningQueue: [
+        {
+          id: createId('learn'),
+          spaceId: state.activeSpace,
+          title,
+          url: targetUrl,
+          status: 'todo' as const,
+          createdAt: new Date().toISOString(),
+        },
+        ...state.learningQueue,
+      ],
+    };
+    await chrome.storage.local.set({ [APP_STATE_KEY]: next });
+    await flashBadge('OK', '#059669');
+    await showConfirmation(
+      'XYContext',
+      isId
+        ? `"${title}" ditambahkan ke Learning Queue.`
+        : `"${title}" added to Learning Queue.`,
+    );
+    return;
+  }
+
+  const matchedSpace = MENU_SAVE_SPACES.find((m) => m.id === info.menuItemId);
+  if (matchedSpace) {
+    const now = new Date().toISOString();
+    const newTab = { id: createId('tab'), title, url: targetUrl, favIconUrl, savedAt: now };
+    const existing = state.sessions.find((s) => s.spaceId === matchedSpace.spaceId && !s.locked);
+
+    const sessions = existing
+      ? state.sessions.map((s) =>
+          s.id === existing.id
+            ? { ...s, tabs: [newTab, ...s.tabs], updatedAt: now }
+            : s,
+        )
+      : [
+          {
+            id: createId('sess'),
+            spaceId: matchedSpace.spaceId,
+            title: new Date().toLocaleDateString(isId ? 'id-ID' : 'en-US', {
+              day: 'numeric',
+              month: 'short',
+            }),
+            tabs: [newTab],
+            locked: false,
+            createdAt: now,
+            updatedAt: now,
+          },
+          ...state.sessions,
+        ];
+
+    await chrome.storage.local.set({ [APP_STATE_KEY]: { ...state, sessions } });
+    await flashBadge('OK', '#4f46e5');
+    await showConfirmation(
+      'XYContext',
+      isId
+        ? `"${title}" disimpan ke space ${matchedSpace.spaceId}.`
+        : `"${title}" saved to ${matchedSpace.spaceId}.`,
+    );
   }
 });
 
@@ -45,6 +188,15 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
 });
 
 chrome.alarms.onAlarm.addListener(async (alarm) => {
+  if (alarm.name === 'xycontext_clear_badge') {
+    const raw = await chrome.storage.local.get(APP_STATE_KEY);
+    const state = normalizeLoadedState(raw[APP_STATE_KEY]);
+    if (state.pomodoro.status !== 'running') {
+      await chrome.action.setBadgeText({ text: '' });
+    }
+    return;
+  }
+
   if (alarm.name !== POMODORO_ALARM) return;
   try {
     const raw = await chrome.storage.local.get(APP_STATE_KEY);
@@ -71,12 +223,7 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
           ? 'Waktu istirahat selesai. Siap lanjut fokus?'
           : 'Break is over. Ready to focus again?';
 
-    await chrome.notifications.create(`pomo_${Date.now()}`, {
-      type: 'basic',
-      iconUrl: chrome.runtime.getURL('icons/icon-128.png'),
-      title,
-      message: body,
-    });
+    await showConfirmation(title, body);
   } catch (err) {
     console.error('Pomodoro alarm handler error:', err);
   }

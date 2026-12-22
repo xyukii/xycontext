@@ -64,6 +64,7 @@ export function normalizeLoadedState(raw: unknown): AppState {
         ? obj.activeSpace
         : fallback.activeSpace,
     sessions: Array.isArray(obj.sessions) ? obj.sessions : fallback.sessions,
+    quickBookmarks: Array.isArray(obj.quickBookmarks) ? obj.quickBookmarks : fallback.quickBookmarks,
     dailyFocus,
     pomodoro,
     learningQueue: Array.isArray(obj.learningQueue) ? obj.learningQueue : fallback.learningQueue,

@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — XYContext
 
-> Last Updated: 2026-12-22
+> Last Updated: 2026-12-23
 
 ## Store Listing
 
@@ -64,7 +64,8 @@ Indonesian (with English UI toggle)
 | `storage` | permissions | Required to save the user's spaces, tab sessions, daily focus goals, Pomodoro state, learning queue, quick notes, deadlines, schedule, streak, and preferences locally on their device. |
 | `bookmarks` | permissions | Required so the Ctrl+K Command Palette can include results from the user's existing browser bookmarks when they type a search query. |
 | `alarms` | permissions | Required to fire the Pomodoro focus/break completion event reliably even when Chrome suspends the background worker. |
-| `notifications` | permissions | Required to show a desktop notification when a user-started Pomodoro focus or break timer finishes. |
+| `notifications` | permissions | Required to show a desktop notification when a user-started Pomodoro focus or break timer finishes or when saving a page via the right-click context menu. |
+| `contextMenus` | permissions | Required to add the "Simpan ke XYContext" right-click menu so users can save any webpage or link directly to their Learning Queue or a Space tab session. |
 
 *No `host_permissions` (`<all_urls>`) are requested.*
 
@@ -105,4 +106,5 @@ Host `PRIVACY.md` (for example on GitHub Pages or a public repository URL) and p
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 1.1.0 | 2026-12-23 | Added Quick Bookmarks (Speed Dial) per Space, inline session rename, Copy as Markdown, real tab favicons, right-click Context Menu ("Simpan ke XYContext"), and Onboarding sample data loader for easy trial & screenshots. | Draft |
 | 1.0.0 | 2026-12-22 | Initial release: 4 Context Spaces, OneTab-style Tab Manager, Daily Top 3 + Pomodoro, Learning Queue + Notes + Streak, Deadlines + Schedule, Ctrl+K Command Palette, ID/EN i18n, System/Light/Dark theme, JSON Export/Import backup. | Draft |

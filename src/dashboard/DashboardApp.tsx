@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Sparkles } from 'lucide-react';
 import { Header } from '../components/Header';
+import { QuickBookmarksBar } from '../components/QuickBookmarksBar';
 import { TabManagerPanel } from '../components/TabManagerPanel';
 import { FocusWidget } from '../components/FocusWidget';
 import { LearningWidget } from '../components/LearningWidget';
@@ -10,6 +12,7 @@ import { Toast, type ToastMessage } from '../components/Toast';
 import {
   createDefaultState,
   createId,
+  createSampleState,
   getLocalDateString,
   SPACES,
 } from '../core/defaults';
@@ -22,6 +25,7 @@ import {
 import {
   dedupeTabItems,
   focusOpenTab,
+  formatSessionAsMarkdown,
   getDomainLabel,
   openUrlInNewTab,
   queryOpenTabsInCurrentWindow,
@@ -274,6 +278,77 @@ export function DashboardApp() {
     },
     [persist],
   );
+
+  const handleRenameSession = useCallback(
+    (sessionId: string, newTitle: string) => {
+      persist((prev) => ({
+        ...prev,
+        sessions: prev.sessions.map((s) =>
+          s.id === sessionId ? { ...s, title: newTitle, updatedAt: new Date().toISOString() } : s,
+        ),
+      }));
+    },
+    [persist],
+  );
+
+  const handleCopySessionMarkdown = useCallback(
+    async (session: TabSession) => {
+      const md = formatSessionAsMarkdown(session);
+      try {
+        await navigator.clipboard.writeText(md);
+        showToast(t(locale, 'copiedMarkdownToast'), 'success');
+      } catch {
+        showToast(t(locale, 'copiedMarkdownToast'), 'info');
+      }
+    },
+    [locale, showToast],
+  );
+
+  // Handlers: Quick Bookmarks / Speed Dial
+  const handleAddQuickBookmark = useCallback(
+    (title: string, url: string) => {
+      persist((prev) => ({
+        ...prev,
+        quickBookmarks: [
+          ...prev.quickBookmarks,
+          { id: createId('qb'), spaceId: prev.activeSpace, title, url },
+        ],
+      }));
+    },
+    [persist],
+  );
+
+  const handleRemoveQuickBookmark = useCallback(
+    (id: string) => {
+      persist((prev) => ({
+        ...prev,
+        quickBookmarks: prev.quickBookmarks.filter((b) => b.id !== id),
+      }));
+    },
+    [persist],
+  );
+
+  // Handlers: Onboarding & Sample Data
+  const handleLoadSampleData = useCallback(() => {
+    persist((prev) => {
+      const sample = createSampleState(prev.settings.locale);
+      return {
+        ...sample,
+        settings: {
+          ...prev.settings,
+          onboardingDismissed: true,
+        },
+      };
+    });
+    showToast(t(locale, 'sampleLoadedToast'), 'success');
+  }, [locale, persist, showToast]);
+
+  const handleDismissOnboarding = useCallback(() => {
+    persist((prev) => ({
+      ...prev,
+      settings: { ...prev.settings, onboardingDismissed: true },
+    }));
+  }, [persist]);
 
   // Handlers: Daily Focus & Pomodoro
   const handleUpdateFocusText = useCallback(
@@ -568,6 +643,55 @@ export function DashboardApp() {
           <p className="text-[11px] text-muted-token">{t(locale, 'tagline')}</p>
         </div>
 
+        {/* Onboarding Banner (shown once while workspace is empty) */}
+        {!state.settings.onboardingDismissed &&
+          state.sessions.length === 0 &&
+          state.quickBookmarks.length === 0 &&
+          state.learningQueue.length === 0 && (
+            <section
+              aria-label={t(locale, 'onboardingTitle')}
+              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border accent-bg-soft px-5 py-3.5"
+            >
+              <div className="flex items-start gap-2.5">
+                <Sparkles className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <div>
+                  <h2 className="text-xs font-semibold text-primary-token">
+                    {t(locale, 'onboardingTitle')}
+                  </h2>
+                  <p className="mt-0.5 text-[11px] text-secondary-token">
+                    {t(locale, 'onboardingDesc')}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleLoadSampleData}
+                  className="rounded-lg px-3 py-1.5 text-xs font-semibold accent-solid hover:opacity-90"
+                >
+                  {t(locale, 'loadSampleData')}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDismissOnboarding}
+                  className="rounded-lg border border-subtle-token surface-card px-3 py-1.5 text-xs font-medium text-secondary-token hover-surface"
+                >
+                  {t(locale, 'startBlank')}
+                </button>
+              </div>
+            </section>
+          )}
+
+        {/* Quick Bookmarks / Speed Dial per Space */}
+        <QuickBookmarksBar
+          locale={locale}
+          activeSpace={activeSpace}
+          bookmarks={state.quickBookmarks}
+          onAdd={handleAddQuickBookmark}
+          onRemove={handleRemoveQuickBookmark}
+          onOpen={(url) => void openUrlInNewTab(url, true)}
+        />
+
         {/* Daily Focus + Pomodoro */}
         <FocusWidget
           locale={locale}
@@ -592,6 +716,8 @@ export function DashboardApp() {
               onAddManualTab={handleAddManualTab}
               onRestoreTab={(url) => void openUrlInNewTab(url, true)}
               onRestoreSession={(session) => void handleRestoreSession(session)}
+              onRenameSession={handleRenameSession}
+              onCopySessionMarkdown={(session) => void handleCopySessionMarkdown(session)}
               onToggleLock={handleToggleLock}
               onDedupeSession={handleDedupeSession}
               onRemoveTabFromSession={handleRemoveTabFromSession}
@@ -645,6 +771,7 @@ export function DashboardApp() {
         onClose={() => setSettingsOpen(false)}
         settings={state.settings}
         onUpdateSettings={handleUpdateSettings}
+        onLoadSampleData={handleLoadSampleData}
         onExportBackup={handleExportBackup}
         onImportBackup={(file) => void handleImportBackup(file)}
         onResetAllData={handleResetAllData}

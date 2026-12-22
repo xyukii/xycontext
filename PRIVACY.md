@@ -1,6 +1,6 @@
 # Privacy Policy — XYContext
 
-*Last updated: 2026-12-22*
+*Last updated: 2026-12-23*
 
 XYContext respects your privacy. This policy explains how the XYContext Chrome extension handles your data.
 
@@ -19,7 +19,8 @@ To provide its core features, XYContext stores the following information exclusi
 - **Tabs (`tabs`)**: Used only when you save, collapse, restore, or search your open browser tabs.
 - **Storage (`storage`)**: Used to save your dashboard data locally in your browser.
 - **Bookmarks (`bookmarks`)**: Read locally only when you type a search query inside the `Ctrl+K` Command Palette.
-- **Alarms (`alarms`)** & **Notifications (`notifications`)**: Used only to trigger and alert you when a Pomodoro timer session completes.
+- **Alarms (`alarms`)** & **Notifications (`notifications`)**: Used only to trigger and alert you when a Pomodoro timer session completes or confirm context menu saves.
+- **Context Menus (`contextMenus`)**: Adds the "Simpan ke XYContext" right-click menu so you can save a page or link locally to your Learning Queue or a Space tab session.
 
 ## Third Parties & Analytics
 XYContext contains **no** analytics, **no** tracking scripts, **no** advertisements, and communicates with **no** external servers.

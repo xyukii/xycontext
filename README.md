@@ -10,7 +10,7 @@
 [![React 19](https://img.shields.io/badge/React-19-0ea5e9?style=flat-square&logo=react&logoColor=white)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
 [![Local First](https://img.shields.io/badge/Privacy-100%25_Local-059669?style=flat-square)](PRIVACY.md)
-[![Version](https://img.shields.io/badge/version-1.0.0-d97706?style=flat-square)](CHROMEWEBSTORE.md)
+[![Version](https://img.shields.io/badge/version-1.1.0-d97706?style=flat-square)](CHROMEWEBSTORE.md)
 
 [Fitur](#-fitur-utama) · [Shortcut](#-shortcut-keyboard) · [Memasang di Chrome](#-memasang-di-chrome-load-unpacked) · [Pengembangan & QA](#-pengembangan-qa--qc) · [Privasi](#-privasi--keamanan) · [Roadmap](#-roadmap)
 
@@ -32,13 +32,15 @@ Aktivitas yang bercabang antara **kuliah**, **kerja**, dan **belajar skill baru*
 
 | Fitur | Ringkasan |
 | --- | --- |
-| **Context Spaces** | Pisahkan aktivitas ke 4 ruang kerja: **Kuliah**, **Kerja**, **Belajar**, dan **Umum**. Masing-masing punya aksen warna, sesi tab, catatan, dan antrean belajar tersendiri. |
-| **Tab Manager (ala OneTab)** | Simpan & tutup semua tab aktif (*skip* tab di-pin & halaman internal Chrome), pulihkan 1 tab atau seluruh sesi, deteksi & bersihkan URL duplikat otomatis, serta kunci (*Lock*) koleksi penting. |
+| **Context Spaces** | Pisahkan aktivitas ke 4 ruang kerja: **Kuliah**, **Kerja**, **Belajar**, dan **Umum**. Masing-masing punya aksen warna, pintasan, sesi tab, catatan, dan antrean belajar tersendiri. |
+| **Quick Bookmarks** | Speed Dial pintasan favorit per space agar situs utama (LMS, GitHub, Figma, roadmap, dll.) bisa dibuka sekali klik. |
+| **Tab Manager (ala OneTab)** | Simpan & tutup semua tab aktif (*skip* tab di-pin & halaman internal Chrome), pulihkan 1 tab atau semua, *inline rename* sesi, **Copy as Markdown**, favicon asli situs, deteksi & hapus duplikat URL, serta kunci (*Lock*) koleksi penting. |
 | **Daily Top 3 + Pomodoro** | Tetapkan 1 target prioritas untuk Kuliah, Kerja, dan Belajar setiap hari. Lengkap dengan timer Pomodoro berbasis `chrome.alarms`, badge ikon toolbar, dan notifikasi saat selesai. |
 | **Learning Queue & Streak** | Inbox baca/tonton (*Belum*, *Lagi Dipelajari*, *Selesai*), **Catatan Cepat** per space (*auto-save*), serta indikator *streak* harian dan progres mingguan. |
 | **Deadlines & Jadwal** | Countdown otomatis untuk deadline tugas/deliverable terdekat plus daftar jadwal harian manual. |
 | **Command Palette (`Ctrl+K`)** | Satu kotak pencarian untuk tab terbuka, tab tersimpan, bookmark browser, learning queue, catatan cepat, dan pindah space secara instan. |
-| **Toolbar Popup** | Aksi cepat dari ikon ekstensi di halaman mana pun: simpan & tutup tab, masukkan tab aktif ke Learning Queue, atau buka Dashboard. |
+| **Toolbar Popup & Klik Kanan** | Aksi cepat dari ikon ekstensi atau klik kanan (*"Simpan ke XYContext"*) di halaman mana pun untuk simpan ke Learning Queue atau sesi tab space. |
+| **Onboarding Contoh Data** | Muat contoh data realistis sekali klik (saat pertama kali buka atau dari Pengaturan) untuk langsung mencoba fitur atau mengambil screenshot Chrome Web Store. |
 | **Backup JSON** | Export dan Import seluruh data dalam format JSON agar mudah dipindahkan atau dicadangkan. |
 
 ---
@@ -135,7 +137,8 @@ XYContext dirancang **local-first** tanpa backend maupun pelacak pihak ketiga. R
 | `storage` | Menyimpan seluruh data dashboard secara lokal di browser. |
 | `bookmarks` | Menampilkan hasil bookmark bawaan Chrome saat mencari di `Ctrl+K`. |
 | `alarms` | Menjalankan akhir sesi Pomodoro secara andal meski service worker sedang tidur. |
-| `notifications` | Menampilkan notifikasi ketika sesi fokus atau istirahat Pomodoro selesai. |
+| `notifications` | Menampilkan notifikasi konfirmasi Pomodoro selesai & penyimpanan menu klik kanan. |
+| `contextMenus` | Menambahkan menu klik kanan *"Simpan ke XYContext"* untuk menyimpan halaman/tautan langsung ke Learning Queue atau Tab Session. |
 
 Tidak ada `host_permissions` (`<all_urls>`). Detail lengkap tersedia di [PRIVACY.md](./PRIVACY.md).
 
@@ -144,14 +147,14 @@ Tidak ada `host_permissions` (`<all_urls>`). Detail lengkap tersedia di [PRIVACY
 ## Publish ke Chrome Web Store
 
 - Checklist lengkap, copy listing, dan justifikasi izin: [CHROMEWEBSTORE.md](./CHROMEWEBSTORE.md)
-- Output paket siap upload: `release/xycontext-v1.0.0.zip` (dihasilkan oleh `npm run package`)
+- Output paket siap upload: `release/xycontext-v1.1.0.zip` (dihasilkan oleh `npm run package`)
 
 ---
 
 ## Roadmap
 
-- [ ] **v1.1** — Quick Bookmarks / Speed Dial per space, *inline rename* sesi tab, *Copy as Markdown*, dan favicon asli situs
-- [ ] **v1.1** — Context Menu klik kanan (*"Simpan ke XYContext"*) & onboarding sample data
+- [x] **v1.1** — Quick Bookmarks / Speed Dial per space, *inline rename* sesi tab, *Copy as Markdown*, dan favicon asli situs
+- [x] **v1.1** — Context Menu klik kanan (*"Simpan ke XYContext"*) & onboarding sample data
 - [ ] **v1.2** — Catatan Markdown dengan blok kode, template rutinitas per space, dan ringkasan insight mingguan
 - [ ] **v2.0** — Sinkronisasi Google Calendar opsional (*read-only*)
 

@@ -3,6 +3,7 @@ import {
   buildTabSession,
   countDuplicateTabs,
   dedupeTabItems,
+  formatSessionAsMarkdown,
   isSaveableUrl,
   normalizeUrlForDedup,
 } from '../core/tabs';
@@ -19,7 +20,7 @@ import {
   recordLearningCompletion,
 } from '../core/streak';
 import { parseAndValidateBackup, serializeBackup } from '../core/backup';
-import { createDefaultState } from '../core/defaults';
+import { createDefaultState, createSampleState } from '../core/defaults';
 
 describe('Tab Manager helpers', () => {
   it('filters out internal browser URLs', () => {
@@ -62,6 +63,35 @@ describe('Tab Manager helpers', () => {
     expect(session!.title).toBe('Riset Skripsi');
     expect(session!.tabs).toHaveLength(1);
     expect(duplicatesRemoved).toBe(1);
+  });
+  it('formats a tab session cleanly as Markdown', () => {
+    const md = formatSessionAsMarkdown({
+      id: 's1',
+      spaceId: 'kuliah',
+      title: 'Riset [Bab 2]',
+      locked: false,
+      createdAt: '',
+      updatedAt: '',
+      tabs: [
+        { id: 't1', title: 'Paper [PDF]', url: 'https://example.com/a', savedAt: '' },
+        { id: 't2', title: 'Docs', url: 'https://example.com/b', savedAt: '' },
+      ],
+    });
+    expect(md).toContain('## Riset [Bab 2]');
+    expect(md).toContain('- [Paper PDF](https://example.com/a)');
+    expect(md).toContain('- [Docs](https://example.com/b)');
+  });
+});
+
+describe('Sample onboarding state', () => {
+  it('populates realistic sample data across spaces', () => {
+    const sample = createSampleState('id');
+    expect(sample.quickBookmarks.length).toBeGreaterThan(0);
+    expect(sample.sessions.length).toBeGreaterThan(0);
+    expect(sample.learningQueue.length).toBeGreaterThan(0);
+    expect(sample.deadlines.length).toBeGreaterThan(0);
+    expect(sample.schedule.length).toBeGreaterThan(0);
+    expect(sample.settings.onboardingDismissed).toBe(true);
   });
 });
 

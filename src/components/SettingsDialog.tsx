@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Download, Upload, Trash2, X } from 'lucide-react';
+import { Download, Upload, Trash2, X, Sparkles } from 'lucide-react';
 import { t } from '../core/i18n';
 import type { Locale, SettingsState, ThemePreference } from '../core/types';
 
@@ -8,6 +8,7 @@ interface SettingsDialogProps {
   onClose: () => void;
   settings: SettingsState;
   onUpdateSettings: (patch: Partial<SettingsState>) => void;
+  onLoadSampleData: () => void;
   onExportBackup: () => void;
   onImportBackup: (file: File) => void;
   onResetAllData: () => void;
@@ -18,6 +19,7 @@ export function SettingsDialog({
   onClose,
   settings,
   onUpdateSettings,
+  onLoadSampleData,
   onExportBackup,
   onImportBackup,
   onResetAllData,
@@ -213,6 +215,23 @@ export function SettingsDialog({
                 className="hidden"
               />
             </div>
+          </div>
+
+          {/* Demo / Sample Data for Onboarding & Screenshots */}
+          <div className="border-t border-subtle-token pt-4">
+            <p className="font-medium text-primary-token">{t(locale, 'loadSampleData')}</p>
+            <p className="mt-0.5 text-[11px] text-muted-token">{t(locale, 'settingsSampleDesc')}</p>
+            <button
+              type="button"
+              onClick={() => {
+                onLoadSampleData();
+                onClose();
+              }}
+              className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border accent-bg-soft px-3 py-1.5 font-medium hover:opacity-90"
+            >
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              {t(locale, 'loadSampleData')}
+            </button>
           </div>
 
           {/* Danger Zone */}

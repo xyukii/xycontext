@@ -1,7 +1,6 @@
 import { useState, useRef } from 'react';
 import {
   Archive,
-  ExternalLink,
   Lock,
   Unlock,
   Trash2,
@@ -9,9 +8,13 @@ import {
   Layers,
   Sparkles,
   X,
+  Pencil,
+  Check,
+  Copy,
 } from 'lucide-react';
 import { t } from '../core/i18n';
 import { countDuplicateTabs, getDomainLabel } from '../core/tabs';
+import { FaviconImg } from './FaviconImg';
 import type { Locale, SpaceId, TabSession } from '../core/types';
 
 interface TabManagerPanelProps {
@@ -22,6 +25,8 @@ interface TabManagerPanelProps {
   onAddManualTab: (url: string, title: string, sessionTitle?: string) => void;
   onRestoreTab: (url: string) => void;
   onRestoreSession: (session: TabSession) => void;
+  onRenameSession: (sessionId: string, newTitle: string) => void;
+  onCopySessionMarkdown: (session: TabSession) => void;
   onToggleLock: (sessionId: string) => void;
   onDedupeSession: (sessionId: string) => void;
   onRemoveTabFromSession: (sessionId: string, tabId: string) => void;
@@ -36,6 +41,8 @@ export function TabManagerPanel({
   onAddManualTab,
   onRestoreTab,
   onRestoreSession,
+  onRenameSession,
+  onCopySessionMarkdown,
   onToggleLock,
   onDedupeSession,
   onRemoveTabFromSession,
@@ -45,6 +52,8 @@ export function TabManagerPanel({
   const [showManualForm, setShowManualForm] = useState(false);
   const [manualUrl, setManualUrl] = useState('');
   const [manualTitle, setManualTitle] = useState('');
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editingTitle, setEditingTitle] = useState('');
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
   const confirmDialogRef = useRef<HTMLDialogElement>(null);
 
@@ -66,6 +75,20 @@ export function TabManagerPanel({
     setManualUrl('');
     setManualTitle('');
     setShowManualForm(false);
+  }
+
+  function startRename(session: TabSession) {
+    setEditingId(session.id);
+    setEditingTitle(session.title);
+  }
+
+  function commitRename(sessionId: string) {
+    const trimmed = editingTitle.trim();
+    if (trimmed) {
+      onRenameSession(sessionId, trimmed);
+    }
+    setEditingId(null);
+    setEditingTitle('');
   }
 
   function requestDelete(sessionId: string) {
@@ -170,6 +193,7 @@ export function TabManagerPanel({
         ) : (
           spaceSessions.map((session) => {
             const dupCount = countDuplicateTabs(session.tabs);
+            const isEditing = editingId === session.id;
             return (
               <article
                 key={session.id}
@@ -177,7 +201,51 @@ export function TabManagerPanel({
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-xs font-semibold text-primary-token">{session.title}</h3>
+                    {isEditing ? (
+                      <form
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          commitRename(session.id);
+                        }}
+                        className="flex items-center gap-1"
+                      >
+                        <input
+                          type="text"
+                          autoFocus
+                          value={editingTitle}
+                          onChange={(e) => setEditingTitle(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Escape') {
+                              setEditingId(null);
+                              setEditingTitle('');
+                            }
+                          }}
+                          aria-label={t(locale, 'renameSession')}
+                          className="rounded-md border border-strong-token surface-card px-2 py-0.5 text-xs font-semibold text-primary-token"
+                        />
+                        <button
+                          type="submit"
+                          aria-label={t(locale, 'saveName')}
+                          title={t(locale, 'saveName')}
+                          className="rounded-md p-1 accent-text hover-surface"
+                        >
+                          <Check className="h-3.5 w-3.5" />
+                        </button>
+                      </form>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => startRename(session)}
+                        title={t(locale, 'renameSession')}
+                        className="group/title inline-flex items-center gap-1 text-left"
+                      >
+                        <h3 className="text-xs font-semibold text-primary-token group-hover/title:underline">
+                          {session.title}
+                        </h3>
+                        <Pencil className="h-3 w-3 text-muted-token opacity-0 group-hover/title:opacity-100" />
+                      </button>
+                    )}
+
                     <span className="rounded-full surface-muted px-2 py-0.5 text-[11px] text-secondary-token">
                       {t(locale, 'tabsCount', { n: session.tabs.length })}
                     </span>
@@ -207,6 +275,15 @@ export function TabManagerPanel({
                       className="rounded-md border border-subtle-token surface-card px-2 py-1 text-[11px] font-medium text-primary-token hover-surface"
                     >
                       {t(locale, 'restoreAll')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onCopySessionMarkdown(session)}
+                      aria-label={t(locale, 'copyMarkdown')}
+                      title={t(locale, 'copyMarkdown')}
+                      className="rounded-md p-1.5 text-secondary-token hover-surface"
+                    >
+                      <Copy className="h-3.5 w-3.5" />
                     </button>
                     <button
                       type="button"
@@ -246,10 +323,7 @@ export function TabManagerPanel({
                         className="flex min-w-0 flex-1 items-center gap-2 text-left hover:opacity-80"
                         title={tab.url}
                       >
-                        <ExternalLink
-                          className="h-3 w-3 shrink-0 text-muted-token"
-                          aria-hidden="true"
-                        />
+                        <FaviconImg src={tab.favIconUrl} size={14} />
                         <span className="truncate font-medium text-primary-token">{tab.title}</span>
                         <span className="hidden truncate text-[11px] text-muted-token sm:inline">
                           {getDomainLabel(tab.url)}

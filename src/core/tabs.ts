@@ -38,6 +38,15 @@ export function getDomainLabel(rawUrl: string): string {
   }
 }
 
+export function formatSessionAsMarkdown(session: TabSession): string {
+  const lines = [`## ${session.title}`, ''];
+  for (const tab of session.tabs) {
+    const safeTitle = tab.title.replace(/[\[\]]/g, '').trim() || getDomainLabel(tab.url);
+    lines.push(`- [${safeTitle}](${tab.url})`);
+  }
+  return lines.join('\n');
+}
+
 export function countDuplicateTabs(tabs: SavedTabItem[]): number {
   const seen = new Set<string>();
   let duplicates = 0;
