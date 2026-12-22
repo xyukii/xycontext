@@ -301,6 +301,7 @@ export function DashboardApp() {
       const targetDef = SPACES.find((s) => s.id === targetSpace);
       persist((prev) => ({
         ...prev,
+        activeSpace: targetSpace,
         sessions: prev.sessions.map((s) =>
           s.id === sessionId
             ? { ...s, spaceId: targetSpace, updatedAt: new Date().toISOString() }

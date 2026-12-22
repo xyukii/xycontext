@@ -169,9 +169,9 @@ test.describe('XYContext Dashboard E2E QA', () => {
     await expect(cb).toBeChecked();
     await expect(page.getByText('npm run qa')).toBeVisible();
 
-    // Move session to Kerja space
+    // Move session to Kerja space — automatically switches to Kerja so it never disappears
     await page.getByLabel('Pindah ke space').first().selectOption('kerja');
-    await page.getByRole('button', { name: 'Kerja' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Kerja' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Riset Skripsi — Bab 2' })).toBeVisible();
 
     // Launch Mode button
