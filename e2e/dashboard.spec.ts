@@ -31,7 +31,7 @@ test.describe('XYContext Dashboard E2E QA', () => {
     await page.getByRole('button', { name: 'Simpan tab manual' }).click();
     await page.getByPlaceholder('https://... atau judul tautan').fill('https://example.com/paper');
     await page.getByPlaceholder('Judul (opsional)').fill('Jurnal Skripsi');
-    await page.locator('form button[type="submit"]').first().click();
+    await page.locator('section:has(#tab-manager-heading) form button[type="submit"]').click();
 
     await expect(page.getByRole('main').getByText('Jurnal Skripsi')).toBeVisible();
 
@@ -39,7 +39,7 @@ test.describe('XYContext Dashboard E2E QA', () => {
     await page.getByRole('button', { name: 'Simpan tab manual' }).click();
     await page.getByPlaceholder('https://... atau judul tautan').fill('https://example.com/paper#intro');
     await page.getByPlaceholder('Judul (opsional)').fill('Jurnal Skripsi Dup');
-    await page.locator('form button[type="submit"]').first().click();
+    await page.locator('section:has(#tab-manager-heading) form button[type="submit"]').click();
 
     await expect(page.getByText('1 duplikat')).toBeVisible();
     await page.getByText('1 duplikat').click();
@@ -201,5 +201,26 @@ test.describe('XYContext Dashboard E2E QA', () => {
     await page.getByRole('button', { name: 'Kuliah', exact: true }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Kuliah' })).toBeVisible();
     await expect(page.locator('textarea')).toHaveCount(1);
+  });
+
+  test('shows WebSearchBar and Command Palette web search option', async ({ page }) => {
+    await page.goto('/newtab.html');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+
+    // Dashboard web search bar present & submits cleanly
+    const searchForm = page.getByRole('search', { name: 'Cari di Web' });
+    const searchInput = searchForm.getByPlaceholder(/Cari di web/);
+    await expect(searchInput).toBeVisible();
+    await expect(searchForm.getByRole('button', { name: 'Cari' })).toBeDisabled();
+    await searchInput.fill('typescript tutorial');
+    await expect(searchForm.getByRole('button', { name: 'Cari' })).toBeEnabled();
+
+    // Command Palette shows "Cari di Web" entry when typing a query
+    await page.keyboard.press('Control+k');
+    const palette = page.getByRole('dialog', { name: 'Command Palette' });
+    await palette.getByPlaceholder(/Ketik untuk mencari/).fill('belajar vite');
+    await expect(palette.getByText('Cari "belajar vite" di web')).toBeVisible();
+    await page.keyboard.press('Escape');
   });
 });

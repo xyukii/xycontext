@@ -66,6 +66,7 @@ Indonesian (with English UI toggle)
 | `alarms` | permissions | Required to fire the Pomodoro focus/break completion event reliably even when Chrome suspends the background worker. |
 | `notifications` | permissions | Required to show a desktop notification when a user-started Pomodoro focus or break timer finishes or when saving a page via the right-click context menu. |
 | `contextMenus` | permissions | Required to add the "Simpan ke XYContext" right-click menu so users can save any webpage or link directly to their Learning Queue or a Space tab session. |
+| `search` | permissions | Required so the Dashboard web search bar and Command Palette "Search on the web" action delegate queries to the user's default search engine configured in Chrome settings. |
 
 *No `host_permissions` (`<all_urls>`) are requested.*
 
@@ -109,6 +110,7 @@ https://github.com/xyukii/xycontext
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 1.4.0 | 2026-12-23 | Added Dashboard Web Search Bar and Command Palette web search action powered by Chrome's default search engine (`search` permission), supporting Enter (current tab) and Ctrl+Enter (new tab). | Draft |
 | 1.3.0 | 2026-12-23 | Added Unified Workspace Mode ("Semua" / "All", shortcut Alt+0) to combine all 4 spaces (Quick Bookmarks, Tab Sessions, Learning Queue, and 2x2 Markdown Notes grid) with seamless toggle back to Split mode in header or Settings. | Draft |
 | 1.2.0 | 2026-12-23 | Added Markdown Quick Notes (interactive checklists & copyable code blocks), Launch Mode per Space, Global Shortcut (Alt+Shift+S), Weekly Insights card, drag-and-drop tabs between sessions, move session across Spaces, stale tab age badge (30+ days), and automated CWS screenshot generator. | Draft |
 | 1.1.0 | 2026-12-23 | Added Quick Bookmarks (Speed Dial) per Space, inline session rename, Copy as Markdown, real tab favicons, right-click Context Menu ("Simpan ke XYContext"), and Onboarding sample data loader for easy trial & screenshots. | Draft |

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Sparkles, Rocket } from 'lucide-react';
 import { Header } from '../components/Header';
+import { WebSearchBar } from '../components/WebSearchBar';
 import { QuickBookmarksBar } from '../components/QuickBookmarksBar';
 import { TabManagerPanel } from '../components/TabManagerPanel';
 import { FocusWidget } from '../components/FocusWidget';
@@ -820,6 +821,11 @@ export function DashboardApp() {
               </div>
             </section>
           )}
+
+        {/* Browser default search engine bar */}
+        <div className="animate-rise">
+          <WebSearchBar locale={locale} />
+        </div>
 
         {/* Quick Bookmarks / Speed Dial per Space */}
         <div className="animate-rise-delay-1">

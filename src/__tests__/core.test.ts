@@ -21,6 +21,7 @@ import {
 } from '../core/streak';
 import { parseAndValidateBackup, serializeBackup } from '../core/backup';
 import { createDefaultState, createSampleState } from '../core/defaults';
+import { buildFallbackSearchUrl, runBrowserSearch } from '../core/search';
 
 describe('Tab Manager helpers', () => {
   it('filters out internal browser URLs', () => {
@@ -165,5 +166,37 @@ describe('Backup serialization & validation', () => {
 
     expect(parseAndValidateBackup('not-json')).toBeNull();
     expect(parseAndValidateBackup('{}')).toBeNull();
+  });
+});
+
+describe('Browser default search engine helper', () => {
+  it('builds a properly encoded fallback search URL', () => {
+    expect(buildFallbackSearchUrl('react 19 hooks')).toBe(
+      'https://www.google.com/search?q=react%2019%20hooks',
+    );
+  });
+
+  it('ignores empty queries and delegates to chrome.search.query when available', async () => {
+    const calls: Array<{ text: string; disposition?: string }> = [];
+    const origChrome = (globalThis as { chrome?: unknown }).chrome;
+    (globalThis as { chrome?: unknown }).chrome = {
+      search: {
+        query: async (info: { text: string; disposition?: string }) => {
+          calls.push(info);
+        },
+      },
+    };
+
+    try {
+      expect(await runBrowserSearch('   ')).toBe(false);
+      expect(await runBrowserSearch('chrome extensions mv3', false)).toBe(true);
+      expect(await runBrowserSearch('typescript generics', true)).toBe(true);
+      expect(calls).toEqual([
+        { text: 'chrome extensions mv3', disposition: 'CURRENT_TAB' },
+        { text: 'typescript generics', disposition: 'NEW_TAB' },
+      ]);
+    } finally {
+      (globalThis as { chrome?: unknown }).chrome = origChrome;
+    }
   });
 });

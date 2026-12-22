@@ -21,6 +21,7 @@ To provide its core features, XYContext stores the following information exclusi
 - **Bookmarks (`bookmarks`)**: Read locally only when you type a search query inside the `Ctrl+K` Command Palette.
 - **Alarms (`alarms`)** & **Notifications (`notifications`)**: Used only to trigger and alert you when a Pomodoro timer session completes or confirm context menu saves.
 - **Context Menus (`contextMenus`)**: Adds the "Simpan ke XYContext" right-click menu so you can save a page or link locally to your Learning Queue or a Space tab session.
+- **Search (`search`)**: Used only when you submit a web search from the dashboard search bar or Command Palette so the query goes directly to your browser's default search engine.
 
 ## Third Parties & Analytics
 XYContext contains **no** analytics, **no** tracking scripts, **no** advertisements, and communicates with **no** external servers.

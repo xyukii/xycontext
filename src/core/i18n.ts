@@ -86,6 +86,13 @@ export const messages = {
     workspaceModeSplit: 'Terpisah',
     workspaceModeUnified: 'Disatukan',
     unifiedDefaultNote: 'Item baru di mode Semua otomatis masuk ke Umum.',
+    // v1.4 Browser default search engine
+    webSearchPlaceholder: 'Cari di web (mengikuti search engine default browser)...',
+    webSearchButton: 'Cari',
+    webSearchHint: 'Enter: Tab ini · Ctrl+Enter: Tab baru',
+    paletteGroupWeb: 'Cari di Web',
+    paletteSearchWebTitle: 'Cari "{q}" di web',
+    paletteSearchWebSub: 'Menggunakan search engine default browser',
 
     // Daily Focus & Pomodoro
     dailyFocusTitle: 'Fokus Hari Ini',
@@ -251,6 +258,12 @@ export const messages = {
     workspaceModeSplit: 'Split',
     workspaceModeUnified: 'Unified',
     unifiedDefaultNote: 'New items added in All mode go to General by default.',
+    webSearchPlaceholder: 'Search the web (uses your default browser search engine)...',
+    webSearchButton: 'Search',
+    webSearchHint: 'Enter: This tab · Ctrl+Enter: New tab',
+    paletteGroupWeb: 'Web Search',
+    paletteSearchWebTitle: 'Search "{q}" on the web',
+    paletteSearchWebSub: 'Uses your browser default search engine',
 
     dailyFocusTitle: 'Daily Focus',
     dailyFocusSubtitle: 'Top 3 priorities across contexts',

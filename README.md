@@ -10,7 +10,7 @@
 [![React 19](https://img.shields.io/badge/React-19-0ea5e9?style=flat-square&logo=react&logoColor=white)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
 [![Local First](https://img.shields.io/badge/Privacy-100%25_Local-059669?style=flat-square)](PRIVACY.md)
-[![Version](https://img.shields.io/badge/version-1.3.0-d97706?style=flat-square)](CHROMEWEBSTORE.md)
+[![Version](https://img.shields.io/badge/version-1.4.0-d97706?style=flat-square)](CHROMEWEBSTORE.md)
 
 [Fitur](#-fitur-utama) · [Shortcut](#-shortcut-keyboard) · [Memasang di Chrome](#-memasang-di-chrome-load-unpacked) · [Pengembangan & QA](#-pengembangan-qa--qc) · [Privasi](#-privasi--keamanan) · [Roadmap](#-roadmap)
 
@@ -38,7 +38,7 @@ Aktivitas yang bercabang antara **kuliah**, **kerja**, dan **belajar skill baru*
 | **Daily Top 3 + Pomodoro** | Tetapkan 1 target prioritas untuk Kuliah, Kerja, dan Belajar setiap hari. Lengkap dengan timer Pomodoro (`chrome.alarms` + badge + notifikasi) dan **Launch Mode** per space. |
 | **Learning Queue, Notes & Insights** | Inbox baca/tonton (*Belum*, *Lagi Dipelajari*, *Selesai*), **Catatan Markdown** per space (*checklist* interaktif + blok kode dengan tombol *copy*), *streak* harian, dan kartu **Insight Mingguan**. |
 | **Deadlines & Jadwal** | Countdown otomatis untuk deadline tugas/deliverable terdekat plus daftar jadwal harian manual. |
-| **Command Palette (`Ctrl+K`)** | Satu kotak pencarian untuk tab terbuka, tab tersimpan, bookmark browser, learning queue, catatan cepat, dan pindah space secara instan. |
+| **Command Palette (`Ctrl+K`) & Web Search** | Kotak pencarian web di dashboard yang mengikuti *search engine default* browser (`Enter` tab ini, `Ctrl+Enter` tab baru), plus `Ctrl+K` untuk mencari tab terbuka, tab tersimpan, bookmark, catatan, learning queue, web search, atau pindah space. |
 | **Toolbar Popup & Klik Kanan** | Aksi cepat dari ikon ekstensi atau klik kanan (*"Simpan ke XYContext"*) di halaman mana pun untuk simpan ke Learning Queue atau sesi tab space. |
 | **Onboarding Contoh Data** | Muat contoh data realistis sekali klik (saat pertama kali buka atau dari Pengaturan) untuk langsung mencoba fitur atau mengambil screenshot Chrome Web Store. |
 | **Backup JSON** | Export dan Import seluruh data dalam format JSON agar mudah dipindahkan atau dicadangkan. |
@@ -141,6 +141,7 @@ XYContext dirancang **local-first** tanpa backend maupun pelacak pihak ketiga. R
 | `alarms` | Menjalankan akhir sesi Pomodoro secara andal meski service worker sedang tidur. |
 | `notifications` | Menampilkan notifikasi konfirmasi Pomodoro selesai & penyimpanan menu klik kanan. |
 | `contextMenus` | Menambahkan menu klik kanan *"Simpan ke XYContext"* untuk menyimpan halaman/tautan langsung ke Learning Queue atau Tab Session. |
+| `search` | Menjalankan pencarian web menggunakan *search engine default* yang diatur di browser pengguna. |
 
 Tidak ada `host_permissions` (`<all_urls>`). Detail lengkap tersedia di [PRIVACY.md](./PRIVACY.md).
 
@@ -149,7 +150,7 @@ Tidak ada `host_permissions` (`<all_urls>`). Detail lengkap tersedia di [PRIVACY
 ## Publish ke Chrome Web Store
 
 - Checklist lengkap, copy listing, dan justifikasi izin: [CHROMEWEBSTORE.md](./CHROMEWEBSTORE.md)
-- Output paket siap upload: `release/xycontext-v1.3.0.zip` (dihasilkan oleh `npm run package`)
+- Output paket siap upload: `release/xycontext-v1.4.0.zip` (dihasilkan oleh `npm run package`)
 - Generator screenshot Chrome Web Store (`1280×800`): `npm run screenshots`
 
 ---

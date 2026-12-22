@@ -12,6 +12,7 @@ import {
 import { SPACES } from '../core/defaults';
 import { t } from '../core/i18n';
 import { getDomainLabel, searchBrowserBookmarks } from '../core/tabs';
+import { runBrowserSearch } from '../core/search';
 import type {
   AppState,
   BookmarkPreview,
@@ -36,7 +37,7 @@ interface PaletteItem {
   group: string;
   title: string;
   subtitle?: string;
-  kind: 'space' | 'openTab' | 'savedTab' | 'bookmark' | 'note' | 'learning';
+  kind: 'space' | 'openTab' | 'savedTab' | 'bookmark' | 'note' | 'learning' | 'web';
   action: () => void;
 }
 
@@ -213,6 +214,22 @@ export function CommandPalette({
       }
     }
 
+    // Default browser web search option when user typed a query
+    if (query.trim()) {
+      const rawQuery = query.trim();
+      results.push({
+        id: `web:${rawQuery}`,
+        group: t(locale, 'paletteGroupWeb'),
+        title: t(locale, 'paletteSearchWebTitle', { q: rawQuery }),
+        subtitle: t(locale, 'paletteSearchWebSub'),
+        kind: 'web',
+        action: () => {
+          void runBrowserSearch(rawQuery, false);
+          onClose();
+        },
+      });
+    }
+
     return results.slice(0, 30);
   }, [query, locale, openTabs, state, bookmarks, onSelectSpace, onOpenUrl, onFocusTab, onClose]);
 
@@ -250,6 +267,8 @@ export function CommandPalette({
         return <BookMarked className="h-4 w-4 accent-text" aria-hidden="true" />;
       case 'note':
         return <StickyNote className="h-4 w-4 text-secondary-token" aria-hidden="true" />;
+      case 'web':
+        return <Search className="h-4 w-4 accent-text" aria-hidden="true" />;
     }
   }
 
