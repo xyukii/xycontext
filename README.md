@@ -32,7 +32,7 @@ Aktivitas yang bercabang antara **kuliah**, **kerja**, dan **belajar skill baru*
 
 | Fitur | Ringkasan |
 | --- | --- |
-| **Context Spaces** | Pisahkan aktivitas ke 4 ruang kerja: **Kuliah**, **Kerja**, **Belajar**, dan **Umum**. Masing-masing punya aksen warna, pintasan, sesi tab, catatan, dan antrean belajar tersendiri. |
+| **Context Spaces & Mode Gabungan** | Pisahkan aktivitas ke 4 ruang kerja (**Kuliah**, **Kerja**, **Belajar**, **Umum**), atau satukan semuanya dalam satu tampilan lewat mode **Semua** (`Alt+0`). Masing-masing space punya aksen warna, pintasan, sesi tab, catatan, dan antrean belajar tersendiri. |
 | **Quick Bookmarks** | Speed Dial pintasan favorit per space agar situs utama (LMS, GitHub, Figma, roadmap, dll.) bisa dibuka sekali klik. |
 | **Tab Manager (ala OneTab)** | Simpan & tutup semua tab aktif (*skip* tab di-pin & halaman internal Chrome), *drag-and-drop* tab antar sesi, pindah sesi antar space, *inline rename*, **Copy as Markdown**, favicon asli, deteksi duplikat URL, label sesi lama (30+ hari), dan kunci (*Lock*) koleksi penting. |
 | **Daily Top 3 + Pomodoro** | Tetapkan 1 target prioritas untuk Kuliah, Kerja, dan Belajar setiap hari. Lengkap dengan timer Pomodoro (`chrome.alarms` + badge + notifikasi) dan **Launch Mode** per space. |
@@ -112,6 +112,7 @@ xycontext/
 │   └── icons/                   # Ikon PNG (16, 32, 48, 128 px)
 ├── scripts/
 │   ├── generate-icons.mjs       # Generator ikon PNG otomatis
+│   ├── capture-screenshots.mjs  # Generator screenshot 1280×800 & promo tile CWS
 │   ├── verify-extension.mjs     # Skrip audit QC MV3 & CSP
 │   └── package-cws.mjs          # Packaging ZIP untuk Chrome Web Store
 ├── src/
@@ -161,6 +162,8 @@ Tidak ada `host_permissions` (`<all_urls>`). Detail lengkap tersedia di [PRIVACY
 - [x] **v1.1** — Context Menu klik kanan (*"Simpan ke XYContext"*) & onboarding sample data
 - [x] **v1.2** — Catatan Markdown dengan *checklist* & blok kode, *Launch Mode* per space, shortcut global `Alt+Shift+S`, dan ringkasan **Insight Mingguan**
 - [x] **v1.2** — *Drag-and-drop* tab antar sesi, pindah sesi antar space, label sesi lama (30+ hari), dan skrip auto-screenshot CWS
+- [x] **v1.3** — **Unified Workspace Mode** (`Semua` / `Terpisah`, shortcut `Alt+0`) dengan grid Catatan Markdown 2×2
+- [x] **v1.4** — Pencarian web mengikuti *search engine default* browser di Dashboard & Command Palette (`Ctrl+K`)
 - [ ] **v2.0** — Sinkronisasi Google Calendar opsional (*read-only*)
 
 ---
