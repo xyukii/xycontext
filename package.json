@@ -1,7 +1,7 @@
 {
   "name": "xycontext",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "description": "XYContext — Local-first Context Space Dashboard & Tab Session Manager (Manifest V3)",
   "scripts": {
@@ -13,6 +13,7 @@
     "build": "npm run generate:icons && tsc --noEmit && vite build",
     "verify": "node scripts/verify-extension.mjs",
     "test:e2e": "playwright test",
+    "screenshots": "node scripts/capture-screenshots.mjs",
     "package": "node scripts/package-cws.mjs",
     "qa": "npm run build && npm run test && npm run verify && npm run test:e2e && npm run package"
   },

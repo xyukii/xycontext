@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, Rocket } from 'lucide-react';
 import { Header } from '../components/Header';
 import { QuickBookmarksBar } from '../components/QuickBookmarksBar';
 import { TabManagerPanel } from '../components/TabManagerPanel';
 import { FocusWidget } from '../components/FocusWidget';
 import { LearningWidget } from '../components/LearningWidget';
 import { ScheduleWidget } from '../components/ScheduleWidget';
+import { InsightsWidget } from '../components/InsightsWidget';
 import { CommandPalette } from '../components/CommandPalette';
 import { SettingsDialog } from '../components/SettingsDialog';
 import { Toast, type ToastMessage } from '../components/Toast';
@@ -157,6 +158,10 @@ export function DashboardApp() {
       persist((prev) => ({
         ...prev,
         sessions: [session, ...prev.sessions],
+        weeklyStats: {
+          ...prev.weeklyStats,
+          totalTabsSaved: prev.weeklyStats.totalTabsSaved + session.tabs.length,
+        },
       }));
       const spaceName = t(locale, spaceDef.labelKey);
       const baseMsg = t(locale, 'sessionSavedToast', { n: session.tabs.length, space: spaceName });
@@ -291,6 +296,73 @@ export function DashboardApp() {
     [persist],
   );
 
+  const handleMoveSessionSpace = useCallback(
+    (sessionId: string, targetSpace: SpaceId) => {
+      const targetDef = SPACES.find((s) => s.id === targetSpace);
+      persist((prev) => ({
+        ...prev,
+        sessions: prev.sessions.map((s) =>
+          s.id === sessionId
+            ? { ...s, spaceId: targetSpace, updatedAt: new Date().toISOString() }
+            : s,
+        ),
+      }));
+      if (targetDef) {
+        showToast(t(locale, 'movedSessionToast', { space: t(locale, targetDef.labelKey) }), 'info');
+      }
+    },
+    [locale, persist, showToast],
+  );
+
+  const handleMoveTabBetweenSessions = useCallback(
+    (sourceSessionId: string, tabId: string, targetSessionId: string) => {
+      if (sourceSessionId === targetSessionId) return;
+      const now = new Date().toISOString();
+      persist((prev) => {
+        const source = prev.sessions.find((s) => s.id === sourceSessionId);
+        const tab = source?.tabs.find((item) => item.id === tabId);
+        if (!source || !tab || source.locked) return prev;
+        return {
+          ...prev,
+          sessions: prev.sessions
+            .map((s) => {
+              if (s.id === sourceSessionId) {
+                return {
+                  ...s,
+                  tabs: s.tabs.filter((item) => item.id !== tabId),
+                  updatedAt: now,
+                };
+              }
+              if (s.id === targetSessionId) {
+                return {
+                  ...s,
+                  tabs: [tab, ...s.tabs],
+                  updatedAt: now,
+                };
+              }
+              return s;
+            })
+            .filter((s) => s.tabs.length > 0 || s.locked),
+        };
+      });
+    },
+    [persist],
+  );
+
+  const handleLaunchSpaceMode = useCallback(async () => {
+    const lockedSessions = state.sessions.filter((s) => s.spaceId === activeSpace && s.locked);
+    const tabsToOpen = lockedSessions.flatMap((s) => s.tabs);
+    for (const tab of tabsToOpen) {
+      await openUrlInNewTab(tab.url, false);
+    }
+    const spaceName = t(locale, spaceDef.labelKey);
+    if (tabsToOpen.length > 0) {
+      showToast(t(locale, 'launchModeToast', { space: spaceName, n: tabsToOpen.length }), 'success');
+    } else {
+      showToast(t(locale, 'launchModeEmptyToast', { space: spaceName }), 'info');
+    }
+  }, [activeSpace, locale, spaceDef.labelKey, state.sessions, showToast]);
+
   const handleCopySessionMarkdown = useCallback(
     async (session: TabSession) => {
       const md = formatSessionAsMarkdown(session);
@@ -416,9 +488,16 @@ export function DashboardApp() {
   const handlePomodoroComplete = useCallback(() => {
     persist((prev) => {
       void notifyServiceWorker({ type: 'POMODORO_CLEAR' });
+      const wasFocus = prev.pomodoro.phase === 'focus';
       return {
         ...prev,
         pomodoro: completePomodoroPhase(prev.pomodoro, prev.settings),
+        weeklyStats: wasFocus
+          ? {
+              ...prev.weeklyStats,
+              totalPomodorosCompleted: prev.weeklyStats.totalPomodorosCompleted + 1,
+            }
+          : prev.weeklyStats,
       };
     });
   }, [persist]);
@@ -633,14 +712,24 @@ export function DashboardApp() {
 
       <main className="mx-auto max-w-7xl space-y-5 px-4 pt-6 sm:px-6">
         {/* Active space intro line */}
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-xl font-semibold tracking-tight text-primary-token">
               {t(locale, spaceDef.labelKey)}
             </h1>
             <p className="mt-0.5 text-xs text-secondary-token">{t(locale, spaceDef.descKey)}</p>
           </div>
-          <p className="text-[11px] text-muted-token">{t(locale, 'tagline')}</p>
+          <div className="flex items-center gap-3">
+            <p className="hidden text-[11px] text-muted-token md:block">{t(locale, 'tagline')}</p>
+            <button
+              type="button"
+              onClick={() => void handleLaunchSpaceMode()}
+              className="inline-flex items-center gap-1.5 rounded-lg border accent-bg-soft px-3 py-1.5 text-xs font-medium transition-opacity hover:opacity-90"
+            >
+              <Rocket className="h-3.5 w-3.5" aria-hidden="true" />
+              {t(locale, 'launchModeBtn', { space: t(locale, spaceDef.labelKey) })}
+            </button>
+          </div>
         </div>
 
         {/* Onboarding Banner (shown once while workspace is empty) */}
@@ -717,6 +806,8 @@ export function DashboardApp() {
               onRestoreTab={(url) => void openUrlInNewTab(url, true)}
               onRestoreSession={(session) => void handleRestoreSession(session)}
               onRenameSession={handleRenameSession}
+              onMoveSessionSpace={handleMoveSessionSpace}
+              onMoveTabBetweenSessions={handleMoveTabBetweenSessions}
               onCopySessionMarkdown={(session) => void handleCopySessionMarkdown(session)}
               onToggleLock={handleToggleLock}
               onDedupeSession={handleDedupeSession}
@@ -738,7 +829,12 @@ export function DashboardApp() {
             />
           </div>
 
-          <aside className="lg:col-span-4">
+          <aside className="space-y-5 lg:col-span-4">
+            <InsightsWidget
+              locale={locale}
+              streak={state.streak}
+              weeklyStats={state.weeklyStats}
+            />
             <ScheduleWidget
               locale={locale}
               activeSpace={activeSpace}

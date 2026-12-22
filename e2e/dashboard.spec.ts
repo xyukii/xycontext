@@ -145,4 +145,37 @@ test.describe('XYContext Dashboard E2E QA', () => {
     await page.getByRole('button', { name: 'Salin Markdown' }).click();
     await expect(page.getByText('Daftar tab disalin sebagai Markdown.')).toBeVisible();
   });
+
+  test('supports v1.2 Markdown notes, Launch Mode, Weekly Insights, and moving session', async ({
+    page,
+  }) => {
+    await page.goto('/newtab.html');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+
+    await page.getByRole('button', { name: 'Muat Contoh Data' }).click();
+
+    // Weekly Insights card visible with sample data
+    await expect(page.getByRole('heading', { name: 'Insight Mingguan' })).toBeVisible();
+    await expect(page.getByText('24')).toBeVisible();
+
+    // Markdown Notes with checklist & code block preview
+    const noteArea = page.locator('textarea');
+    await noteArea.fill('# Target\n- [ ] Kerjakan slide\n```bash\nnpm run qa\n```');
+    await page.getByRole('button', { name: 'Pratinjau' }).click();
+    await expect(page.getByText('Kerjakan slide')).toBeVisible();
+    const cb = page.locator('input[type="checkbox"]').first();
+    await cb.check();
+    await expect(cb).toBeChecked();
+    await expect(page.getByText('npm run qa')).toBeVisible();
+
+    // Move session to Kerja space
+    await page.getByLabel('Pindah ke space').first().selectOption('kerja');
+    await page.getByRole('button', { name: 'Kerja' }).click();
+    await expect(page.getByRole('heading', { name: 'Riset Skripsi — Bab 2' })).toBeVisible();
+
+    // Launch Mode button
+    await page.getByRole('button', { name: /Mulai Mode Kerja/ }).click();
+    await expect(page.getByText(/Mode Kerja aktif/)).toBeVisible();
+  });
 });

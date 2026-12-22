@@ -102,6 +102,11 @@ export interface SettingsState {
   onboardingDismissed?: boolean;
 }
 
+export interface WeeklyStats {
+  totalTabsSaved: number;
+  totalPomodorosCompleted: number;
+}
+
 export interface AppState {
   version: number;
   activeSpace: SpaceId;
@@ -112,6 +117,7 @@ export interface AppState {
   learningQueue: LearningItem[];
   notes: Record<SpaceId, string>;
   streak: StreakState;
+  weeklyStats: WeeklyStats;
   deadlines: DeadlineItem[];
   schedule: ScheduleItem[];
   settings: SettingsState;

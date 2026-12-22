@@ -1,7 +1,7 @@
 import { APP_STATE_KEY, createDefaultState, createId } from '../core/defaults';
 import { completePomodoroPhase } from '../core/pomodoro';
 import { normalizeLoadedState } from '../core/storage';
-import { getDomainLabel, isSaveableUrl } from '../core/tabs';
+import { getDomainLabel, isSaveableUrl, saveAndCollapseCurrentWindow } from '../core/tabs';
 import type { SpaceId } from '../core/types';
 
 const POMODORO_ALARM = 'xycontext_pomodoro_end';
@@ -157,6 +157,41 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   }
 });
 
+chrome.commands.onCommand.addListener(async (command) => {
+  if (command !== 'save-collapse-tabs') return;
+  try {
+    const raw = await chrome.storage.local.get(APP_STATE_KEY);
+    const state = normalizeLoadedState(raw[APP_STATE_KEY]);
+    const isId = state.settings.locale === 'id';
+    const { session } = await saveAndCollapseCurrentWindow(state.activeSpace, undefined, true);
+    if (!session) {
+      await showConfirmation(
+        'XYContext',
+        isId ? 'Tidak ada tab yang dapat disimpan.' : 'No eligible tabs to save.',
+      );
+      return;
+    }
+    const next = {
+      ...state,
+      sessions: [session, ...state.sessions],
+      weeklyStats: {
+        ...state.weeklyStats,
+        totalTabsSaved: state.weeklyStats.totalTabsSaved + session.tabs.length,
+      },
+    };
+    await chrome.storage.local.set({ [APP_STATE_KEY]: next });
+    await flashBadge(String(session.tabs.length), '#4f46e5');
+    await showConfirmation(
+      'XYContext',
+      isId
+        ? `${session.tabs.length} tab disimpan ke space ${state.activeSpace}.`
+        : `Saved ${session.tabs.length} tab(s) to ${state.activeSpace}.`,
+    );
+  } catch (err) {
+    console.error('Command handler error:', err);
+  }
+});
+
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   (async () => {
     try {
@@ -208,6 +243,13 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
       [APP_STATE_KEY]: {
         ...state,
         pomodoro: nextPomodoro,
+        weeklyStats:
+          finishedPhase === 'focus'
+            ? {
+                ...state.weeklyStats,
+                totalPomodorosCompleted: state.weeklyStats.totalPomodorosCompleted + 1,
+              }
+            : state.weeklyStats,
       },
     });
     await chrome.action.setBadgeText({ text: '' });

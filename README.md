@@ -10,7 +10,7 @@
 [![React 19](https://img.shields.io/badge/React-19-0ea5e9?style=flat-square&logo=react&logoColor=white)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
 [![Local First](https://img.shields.io/badge/Privacy-100%25_Local-059669?style=flat-square)](PRIVACY.md)
-[![Version](https://img.shields.io/badge/version-1.1.0-d97706?style=flat-square)](CHROMEWEBSTORE.md)
+[![Version](https://img.shields.io/badge/version-1.2.0-d97706?style=flat-square)](CHROMEWEBSTORE.md)
 
 [Fitur](#-fitur-utama) · [Shortcut](#-shortcut-keyboard) · [Memasang di Chrome](#-memasang-di-chrome-load-unpacked) · [Pengembangan & QA](#-pengembangan-qa--qc) · [Privasi](#-privasi--keamanan) · [Roadmap](#-roadmap)
 
@@ -34,9 +34,9 @@ Aktivitas yang bercabang antara **kuliah**, **kerja**, dan **belajar skill baru*
 | --- | --- |
 | **Context Spaces** | Pisahkan aktivitas ke 4 ruang kerja: **Kuliah**, **Kerja**, **Belajar**, dan **Umum**. Masing-masing punya aksen warna, pintasan, sesi tab, catatan, dan antrean belajar tersendiri. |
 | **Quick Bookmarks** | Speed Dial pintasan favorit per space agar situs utama (LMS, GitHub, Figma, roadmap, dll.) bisa dibuka sekali klik. |
-| **Tab Manager (ala OneTab)** | Simpan & tutup semua tab aktif (*skip* tab di-pin & halaman internal Chrome), pulihkan 1 tab atau semua, *inline rename* sesi, **Copy as Markdown**, favicon asli situs, deteksi & hapus duplikat URL, serta kunci (*Lock*) koleksi penting. |
-| **Daily Top 3 + Pomodoro** | Tetapkan 1 target prioritas untuk Kuliah, Kerja, dan Belajar setiap hari. Lengkap dengan timer Pomodoro berbasis `chrome.alarms`, badge ikon toolbar, dan notifikasi saat selesai. |
-| **Learning Queue & Streak** | Inbox baca/tonton (*Belum*, *Lagi Dipelajari*, *Selesai*), **Catatan Cepat** per space (*auto-save*), serta indikator *streak* harian dan progres mingguan. |
+| **Tab Manager (ala OneTab)** | Simpan & tutup semua tab aktif (*skip* tab di-pin & halaman internal Chrome), *drag-and-drop* tab antar sesi, pindah sesi antar space, *inline rename*, **Copy as Markdown**, favicon asli, deteksi duplikat URL, label sesi lama (30+ hari), dan kunci (*Lock*) koleksi penting. |
+| **Daily Top 3 + Pomodoro** | Tetapkan 1 target prioritas untuk Kuliah, Kerja, dan Belajar setiap hari. Lengkap dengan timer Pomodoro (`chrome.alarms` + badge + notifikasi) dan **Launch Mode** per space. |
+| **Learning Queue, Notes & Insights** | Inbox baca/tonton (*Belum*, *Lagi Dipelajari*, *Selesai*), **Catatan Markdown** per space (*checklist* interaktif + blok kode dengan tombol *copy*), *streak* harian, dan kartu **Insight Mingguan**. |
 | **Deadlines & Jadwal** | Countdown otomatis untuk deadline tugas/deliverable terdekat plus daftar jadwal harian manual. |
 | **Command Palette (`Ctrl+K`)** | Satu kotak pencarian untuk tab terbuka, tab tersimpan, bookmark browser, learning queue, catatan cepat, dan pindah space secara instan. |
 | **Toolbar Popup & Klik Kanan** | Aksi cepat dari ikon ekstensi atau klik kanan (*"Simpan ke XYContext"*) di halaman mana pun untuk simpan ke Learning Queue atau sesi tab space. |
@@ -50,6 +50,7 @@ Aktivitas yang bercabang antara **kuliah**, **kerja**, dan **belajar skill baru*
 | Shortcut | Fungsi |
 | --- | --- |
 | `Ctrl+K` / `Cmd+K` | Buka Command Palette |
+| `Alt+Shift+S` | *(Global)* Simpan & tutup semua tab aktif ke space saat ini |
 | `Alt+1` | Pindah ke space **Kuliah** |
 | `Alt+2` | Pindah ke space **Kerja** |
 | `Alt+3` | Pindah ke space **Belajar** |
@@ -147,7 +148,8 @@ Tidak ada `host_permissions` (`<all_urls>`). Detail lengkap tersedia di [PRIVACY
 ## Publish ke Chrome Web Store
 
 - Checklist lengkap, copy listing, dan justifikasi izin: [CHROMEWEBSTORE.md](./CHROMEWEBSTORE.md)
-- Output paket siap upload: `release/xycontext-v1.1.0.zip` (dihasilkan oleh `npm run package`)
+- Output paket siap upload: `release/xycontext-v1.2.0.zip` (dihasilkan oleh `npm run package`)
+- Generator screenshot Chrome Web Store (`1280×800`): `npm run screenshots`
 
 ---
 
@@ -155,7 +157,8 @@ Tidak ada `host_permissions` (`<all_urls>`). Detail lengkap tersedia di [PRIVACY
 
 - [x] **v1.1** — Quick Bookmarks / Speed Dial per space, *inline rename* sesi tab, *Copy as Markdown*, dan favicon asli situs
 - [x] **v1.1** — Context Menu klik kanan (*"Simpan ke XYContext"*) & onboarding sample data
-- [ ] **v1.2** — Catatan Markdown dengan blok kode, template rutinitas per space, dan ringkasan insight mingguan
+- [x] **v1.2** — Catatan Markdown dengan *checklist* & blok kode, *Launch Mode* per space, shortcut global `Alt+Shift+S`, dan ringkasan **Insight Mingguan**
+- [x] **v1.2** — *Drag-and-drop* tab antar sesi, pindah sesi antar space, label sesi lama (30+ hari), dan skrip auto-screenshot CWS
 - [ ] **v2.0** — Sinkronisasi Google Calendar opsional (*read-only*)
 
 ---

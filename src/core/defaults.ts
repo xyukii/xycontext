@@ -69,6 +69,10 @@ export function createDefaultState(): AppState {
       activityDates: [],
       completedTimestamps: [],
     },
+    weeklyStats: {
+      totalTabsSaved: 0,
+      totalPomodorosCompleted: 0,
+    },
     deadlines: [],
     schedule: [],
     settings: {
@@ -265,6 +269,10 @@ export function createSampleState(locale: 'id' | 'en' = 'id'): AppState {
       lastActiveDate: today,
       activityDates: [addDays(-3), addDays(-2), addDays(-1), today],
       completedTimestamps: [isoNow, isoNow, isoNow],
+    },
+    weeklyStats: {
+      totalTabsSaved: 24,
+      totalPomodorosCompleted: 9,
     },
     deadlines: [
       {

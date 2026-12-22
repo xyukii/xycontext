@@ -46,9 +46,9 @@ Indonesian (with English UI toggle)
 | Asset | Dimensions | Status | Filename |
 |-------|-----------|--------|----------|
 | Store Icon [REQUIRED] | 128×128 PNG | ✅ Ready | `public/icons/icon-128.png` |
-| Screenshot 1 [REQUIRED] | 1280×800 | ⬜ Capture from built dashboard | `screenshots/dashboard-kuliah.png` |
-| Screenshot 2 [RECOMMENDED] | 1280×800 | ⬜ Capture dark mode + Ctrl+K | `screenshots/command-palette-dark.png` |
-| Screenshot 3 [RECOMMENDED] | 1280×800 | ⬜ Capture Kerja space + Tab sessions | `screenshots/tab-manager.png` |
+| Screenshot 1 [REQUIRED] | 1280×800 | ✅ Ready | `screenshots/dashboard-kuliah-light.png` |
+| Screenshot 2 [RECOMMENDED] | 1280×800 | ✅ Ready | `screenshots/command-palette-dark.png` |
+| Screenshot 3 [RECOMMENDED] | 1280×800 | ✅ Ready | `screenshots/workspace-kerja-dark.png` |
 | Small Promo Tile [RECOMMENDED] | 440×280 | ⬜ Optional | `screenshots/promo-small.png` |
 
 ### Screenshot Notes
@@ -106,5 +106,6 @@ Host `PRIVACY.md` (for example on GitHub Pages or a public repository URL) and p
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 1.2.0 | 2026-12-23 | Added Markdown Quick Notes (interactive checklists & copyable code blocks), Launch Mode per Space, Global Shortcut (Alt+Shift+S), Weekly Insights card, drag-and-drop tabs between sessions, move session across Spaces, stale tab age badge (30+ days), and automated CWS screenshot generator. | Draft |
 | 1.1.0 | 2026-12-23 | Added Quick Bookmarks (Speed Dial) per Space, inline session rename, Copy as Markdown, real tab favicons, right-click Context Menu ("Simpan ke XYContext"), and Onboarding sample data loader for easy trial & screenshots. | Draft |
 | 1.0.0 | 2026-12-22 | Initial release: 4 Context Spaces, OneTab-style Tab Manager, Daily Top 3 + Pomodoro, Learning Queue + Notes + Streak, Deadlines + Schedule, Ctrl+K Command Palette, ID/EN i18n, System/Light/Dark theme, JSON Export/Import backup. | Draft |

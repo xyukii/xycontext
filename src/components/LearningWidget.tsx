@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { BookMarked, Flame, StickyNote, Plus, Trash2, ExternalLink } from 'lucide-react';
 import { t } from '../core/i18n';
 import { getDisplayStreak, getWeeklyCompletedCount } from '../core/streak';
+import { MarkdownNotes } from './MarkdownNotes';
 import type { LearningItem, LearningStatus, Locale, SpaceId, StreakState } from '../core/types';
 
 interface LearningWidgetProps {
@@ -204,14 +205,13 @@ export function LearningWidget({
           </div>
           <span className="text-[11px] text-muted-token">{t(locale, 'notesSaved')}</span>
         </div>
-        <textarea
+        <MarkdownNotes
+          locale={locale}
           value={note}
-          onChange={(e) => onUpdateNote(activeSpace, e.target.value)}
-          rows={5}
           placeholder={t(locale, 'notesPlaceholder', {
             space: t(locale, SPACE_LABEL_KEY[activeSpace]),
           })}
-          className="mt-3 w-full resize-y rounded-xl border border-subtle-token surface-muted p-3 text-xs leading-relaxed text-primary-token placeholder:text-muted-token"
+          onChange={(val) => onUpdateNote(activeSpace, val)}
         />
       </section>
     </div>

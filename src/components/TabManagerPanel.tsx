@@ -11,7 +11,10 @@ import {
   Pencil,
   Check,
   Copy,
+  GripVertical,
+  Clock,
 } from 'lucide-react';
+import { SPACES } from '../core/defaults';
 import { t } from '../core/i18n';
 import { countDuplicateTabs, getDomainLabel } from '../core/tabs';
 import { FaviconImg } from './FaviconImg';
@@ -26,11 +29,19 @@ interface TabManagerPanelProps {
   onRestoreTab: (url: string) => void;
   onRestoreSession: (session: TabSession) => void;
   onRenameSession: (sessionId: string, newTitle: string) => void;
+  onMoveSessionSpace: (sessionId: string, targetSpace: SpaceId) => void;
+  onMoveTabBetweenSessions: (sourceSessionId: string, tabId: string, targetSessionId: string) => void;
   onCopySessionMarkdown: (session: TabSession) => void;
   onToggleLock: (sessionId: string) => void;
   onDedupeSession: (sessionId: string) => void;
   onRemoveTabFromSession: (sessionId: string, tabId: string) => void;
   onDeleteSession: (sessionId: string) => void;
+}
+
+function getStaleDays(isoDate: string): number {
+  const ms = Date.parse(isoDate);
+  if (!Number.isFinite(ms)) return 0;
+  return Math.floor((Date.now() - ms) / (24 * 60 * 60 * 1000));
 }
 
 export function TabManagerPanel({
@@ -42,6 +53,8 @@ export function TabManagerPanel({
   onRestoreTab,
   onRestoreSession,
   onRenameSession,
+  onMoveSessionSpace,
+  onMoveTabBetweenSessions,
   onCopySessionMarkdown,
   onToggleLock,
   onDedupeSession,
@@ -54,6 +67,7 @@ export function TabManagerPanel({
   const [manualTitle, setManualTitle] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingTitle, setEditingTitle] = useState('');
+  const [dragOverSessionId, setDragOverSessionId] = useState<string | null>(null);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
   const confirmDialogRef = useRef<HTMLDialogElement>(null);
 
@@ -104,6 +118,27 @@ export function TabManagerPanel({
     }
     dialog.returnValue = '';
     setPendingDeleteId(null);
+  }
+
+  function handleDragStart(e: React.DragEvent, sourceSessionId: string, tabId: string) {
+    e.dataTransfer.setData('application/json', JSON.stringify({ sourceSessionId, tabId }));
+    e.dataTransfer.effectAllowed = 'move';
+  }
+
+  function handleDrop(e: React.DragEvent, targetSessionId: string) {
+    e.preventDefault();
+    setDragOverSessionId(null);
+    try {
+      const payload = JSON.parse(e.dataTransfer.getData('application/json')) as {
+        sourceSessionId?: string;
+        tabId?: string;
+      };
+      if (payload.sourceSessionId && payload.tabId && payload.sourceSessionId !== targetSessionId) {
+        onMoveTabBetweenSessions(payload.sourceSessionId, payload.tabId, targetSessionId);
+      }
+    } catch {
+      // Ignore invalid drop payload
+    }
   }
 
   return (
@@ -193,11 +228,23 @@ export function TabManagerPanel({
         ) : (
           spaceSessions.map((session) => {
             const dupCount = countDuplicateTabs(session.tabs);
+            const staleDays = getStaleDays(session.updatedAt);
             const isEditing = editingId === session.id;
+            const isDragOver = dragOverSessionId === session.id;
             return (
               <article
                 key={session.id}
-                className="rounded-xl border border-subtle-token bg-[var(--bg-canvas)]/50 p-3.5"
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setDragOverSessionId(session.id);
+                }}
+                onDragLeave={() => setDragOverSessionId((id) => (id === session.id ? null : id))}
+                onDrop={(e) => handleDrop(e, session.id)}
+                className={`rounded-xl border p-3.5 transition-colors ${
+                  isDragOver
+                    ? 'border-[var(--space-accent)] bg-[var(--space-accent-soft)]'
+                    : 'border-subtle-token bg-[var(--bg-canvas)]/50'
+                }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
@@ -255,6 +302,12 @@ export function TabManagerPanel({
                         {t(locale, 'lockedBadge')}
                       </span>
                     )}
+                    {!session.locked && staleDays >= 30 && (
+                      <span className="inline-flex items-center gap-1 rounded-full surface-muted px-2 py-0.5 text-[10px] font-medium text-muted-token">
+                        <Clock className="h-3 w-3" aria-hidden="true" />
+                        {t(locale, 'staleBadge', { n: staleDays })}
+                      </span>
+                    )}
                     {dupCount > 0 && (
                       <button
                         type="button"
@@ -269,6 +322,19 @@ export function TabManagerPanel({
                   </div>
 
                   <div className="flex items-center gap-1">
+                    <select
+                      aria-label={t(locale, 'moveToSpace')}
+                      title={t(locale, 'moveToSpace')}
+                      value={session.spaceId}
+                      onChange={(e) => onMoveSessionSpace(session.id, e.target.value as SpaceId)}
+                      className="rounded-md border border-subtle-token surface-muted px-1.5 py-1 text-[10px] text-secondary-token"
+                    >
+                      {SPACES.map((sp) => (
+                        <option key={sp.id} value={sp.id}>
+                          {t(locale, sp.labelKey)}
+                        </option>
+                      ))}
+                    </select>
                     <button
                       type="button"
                       onClick={() => onRestoreSession(session)}
@@ -315,8 +381,16 @@ export function TabManagerPanel({
                   {session.tabs.map((tab) => (
                     <li
                       key={tab.id}
+                      draggable={!session.locked}
+                      onDragStart={(e) => handleDragStart(e, session.id, tab.id)}
                       className="group flex items-center justify-between gap-2 py-1.5 text-xs"
                     >
+                      {!session.locked && (
+                        <GripVertical
+                          className="h-3 w-3 shrink-0 cursor-grab text-muted-token opacity-0 group-hover:opacity-60"
+                          aria-hidden="true"
+                        />
+                      )}
                       <button
                         type="button"
                         onClick={() => onRestoreTab(tab.url)}

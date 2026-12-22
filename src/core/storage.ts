@@ -85,6 +85,12 @@ export function normalizeLoadedState(raw: unknown): AppState {
             : [],
         }
       : fallback.streak,
+    weeklyStats: obj.weeklyStats
+      ? {
+          totalTabsSaved: Number(obj.weeklyStats.totalTabsSaved) || 0,
+          totalPomodorosCompleted: Number(obj.weeklyStats.totalPomodorosCompleted) || 0,
+        }
+      : fallback.weeklyStats,
     deadlines: Array.isArray(obj.deadlines) ? obj.deadlines : fallback.deadlines,
     schedule: Array.isArray(obj.schedule) ? obj.schedule : fallback.schedule,
     settings: {
