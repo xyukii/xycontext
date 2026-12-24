@@ -15,8 +15,7 @@
 [![Local First](https://img.shields.io/badge/privacy-100%25_local-059669?style=flat-square)](PRIVACY.md)
 [![License](https://img.shields.io/badge/license-Apache_2.0-2563eb?style=flat-square)](LICENSE)
 
-<!-- Replace href with your live Chrome Web Store URL once approved -->
-[![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-Coming_Soon-1e293b?style=for-the-badge&logo=googlechrome&logoColor=white)](CHROMEWEBSTORE.md)
+[![Chrome Web Store](https://img.shields.io/badge/Add_to_Chrome-Chrome_Web_Store-1a73e8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/xycontext/aldamlkfhlejmpeijfdnjobnfljjacma)
 
 [Features](#features) · [Compare](#why-xycontext) · [Shortcuts](#keyboard-shortcuts) · [Install](#install) · [Development](#development-qa--qc) · [Privacy](#privacy--permissions) · [FAQ](#faq) · [Contributing](#contributing)
 
@@ -94,7 +93,7 @@ When your browser mixes lectures, work tickets, and tutorials, tabs pile up and 
 ## Install
 
 ### Chrome Web Store *(recommended)*
-Once published, install **XYContext** directly from the Chrome Web Store. *(Listing details are tracked in [CHROMEWEBSTORE.md](CHROMEWEBSTORE.md).)*
+Install **XYContext** directly from the [Chrome Web Store](https://chromewebstore.google.com/detail/xycontext/aldamlkfhlejmpeijfdnjobnfljjacma).
 
 ### Load Unpacked (from source)
 ```bash

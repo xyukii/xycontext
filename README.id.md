@@ -15,8 +15,7 @@
 [![Local First](https://img.shields.io/badge/privacy-100%25_local-059669?style=flat-square)](PRIVACY.md)
 [![License](https://img.shields.io/badge/license-Apache_2.0-2563eb?style=flat-square)](LICENSE)
 
-<!-- Ganti tautan dengan URL Chrome Web Store setelah lolos review -->
-[![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-Segera_Hadir-1e293b?style=for-the-badge&logo=googlechrome&logoColor=white)](CHROMEWEBSTORE.md)
+[![Chrome Web Store](https://img.shields.io/badge/Pasang_di_Chrome-Chrome_Web_Store-1a73e8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/xycontext/aldamlkfhlejmpeijfdnjobnfljjacma)
 
 [Fitur](#fitur) · [Perbandingan](#kenapa-xycontext) · [Shortcut](#shortcut-keyboard) · [Instalasi](#instalasi) · [Pengembangan](#pengembangan-qa--qc) · [Privasi](#privasi--izin) · [FAQ](#faq) · [Kontribusi](#kontribusi)
 
@@ -94,7 +93,7 @@ Saat browser mencampur materi kuliah, pekerjaan, dan tutorial belajar, tab cepat
 ## Instalasi
 
 ### Chrome Web Store *(disarankan)*
-Setelah lolos review, pasang **XYContext** langsung dari Chrome Web Store. *(Detail listing dicatat di [CHROMEWEBSTORE.md](CHROMEWEBSTORE.md).)*
+Pasang **XYContext** langsung dari [Chrome Web Store](https://chromewebstore.google.com/detail/xycontext/aldamlkfhlejmpeijfdnjobnfljjacma).
 
 ### Load Unpacked (dari source code)
 ```bash
