@@ -1,183 +1,223 @@
 <div align="center">
 
-<img src="public/icons/icon-128.png" alt="XYContext Logo" width="88" height="88" />
+<img src="public/icons/icon-128.png" alt="XYContext Logo" width="84" height="84" />
 
 # XYContext
 
-**Dashboard produktivitas tenang untuk kuliah, kerja, dan belajar skill — langsung di New Tab Chrome.**
+**A calm, local-first New Tab dashboard for university, work, and self-learning.**
+
+[English](README.md) · [Bahasa Indonesia](README.id.md)
 
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-4f46e5?style=flat-square&logo=googlechrome&logoColor=white)](public/manifest.json)
+[![Version](https://img.shields.io/badge/version-1.5.0-d97706?style=flat-square)](CHROMEWEBSTORE.md)
 [![React 19](https://img.shields.io/badge/React-19-0ea5e9?style=flat-square&logo=react&logoColor=white)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
-[![Local First](https://img.shields.io/badge/Privacy-100%25_Local-059669?style=flat-square)](PRIVACY.md)
-[![Version](https://img.shields.io/badge/version-1.5.0-d97706?style=flat-square)](CHROMEWEBSTORE.md)
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square)](LICENSE)
+[![Local First](https://img.shields.io/badge/privacy-100%25_local-059669?style=flat-square)](PRIVACY.md)
+[![License](https://img.shields.io/badge/license-Apache_2.0-2563eb?style=flat-square)](LICENSE)
 
-[Fitur](#-fitur-utama) · [Shortcut](#-shortcut-keyboard) · [Memasang di Chrome](#-memasang-di-chrome-load-unpacked) · [Pengembangan & QA](#-pengembangan-qa--qc) · [Privasi](#-privasi--keamanan) · [Roadmap](#-roadmap)
+<!-- Replace href with your live Chrome Web Store URL once approved -->
+[![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-Coming_Soon-1e293b?style=for-the-badge&logo=googlechrome&logoColor=white)](CHROMEWEBSTORE.md)
+
+[Features](#features) · [Compare](#why-xycontext) · [Shortcuts](#keyboard-shortcuts) · [Install](#install) · [Development](#development-qa--qc) · [Privacy](#privacy--permissions) · [FAQ](#faq) · [Contributing](#contributing)
 
 </div>
 
+<br />
+
+<p align="center">
+  <img src="screenshots/dashboard-kuliah-light.png" alt="XYContext Dashboard — Light Mode (University Space)" width="100%" />
+</p>
+
+<table align="center">
+  <tr>
+    <td width="50%" align="center">
+      <img src="screenshots/command-palette-dark.png" alt="XYContext Command Palette (Ctrl+K) in Dark Mode" width="100%" />
+      <br /><sub><b>Command Palette (Ctrl+K)</b> — search tabs, bookmarks, notes, and web</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="screenshots/workspace-kerja-dark.png" alt="XYContext Work Space in Dark Mode" width="100%" />
+      <br /><sub><b>Work Space — Dark Mode</b> — calm accents, sessions, and weekly insights</sub>
+    </td>
+  </tr>
+</table>
+
 ---
 
-## Tentang XYContext
+## Why XYContext?
 
-Aktivitas yang bercabang antara **kuliah**, **kerja**, dan **belajar skill baru** sering membuat tab browser menumpuk dan fokus terpecah. **XYContext** mengganti halaman *New Tab* Chrome menjadi ruang kerja minimalis yang memisahkan konteks tersebut — dilengkapi manajemen tab ala **OneTab**, prioritas harian, timer Pomodoro, dan pencarian instan `Ctrl+K`.
+When your browser mixes lectures, work tickets, and tutorials, tabs pile up and context gets lost. **XYContext** replaces Chrome's New Tab with a quiet, structured workspace — combining **OneTab-style tab management**, **Context Spaces**, daily priorities, a Pomodoro timer, and instant search — with zero accounts or cloud lock-in.
 
-- **Minimalis & tenang** — terinspirasi dari Linear/Arc dengan dukungan tema **System / Light / Dark**.
-- **100% lokal** — seluruh data tersimpan di `chrome.storage.local` tanpa server eksternal, analitik, atau pelacakan.
-- **Bilingual** — mendukung **Bahasa Indonesia** (default) dan **English** yang bisa diganti kapan saja di Pengaturan.
+| Capability | XYContext | OneTab | Default New Tab |
+| --- | :---: | :---: | :---: |
+| Separate **Context Spaces** + custom spaces | Yes | — | — |
+| **Unified (`All`)** view toggle | Yes | — | — |
+| Save & collapse tabs + restore 1 or all | Yes | Yes | — |
+| Duplicate detection & **Lock** collections | Yes | Yes | — |
+| Daily Top 3 + Pomodoro + **Focus Site Blocker** | Yes | — | — |
+| Markdown notes (checklists & copyable code) | Yes | — | — |
+| Learning Queue, streak & weekly insights | Yes | — | — |
+| `Ctrl+K` unified search + default search engine | Yes | — | Search only |
+| 100% local storage + JSON backup | Yes | Yes | Syncs to Google |
 
 ---
 
-## Fitur Utama
+## Features
 
-| Fitur | Ringkasan |
+| Feature | What it does |
 | --- | --- |
-| **Context Spaces, Custom & Mode Gabungan** | 4 ruang kerja default (**Kuliah**, **Kerja**, **Belajar**, **Umum**) + **Custom Spaces** buatan sendiri (pilih warna aksen), atau satukan semuanya lewat mode **Semua** (`Alt+0`). |
-| **Quick Bookmarks** | Speed Dial pintasan favorit per space agar situs utama (LMS, GitHub, Figma, roadmap, dll.) bisa dibuka sekali klik. |
-| **Tab Manager (ala OneTab)** | Simpan & tutup semua tab aktif (*skip* tab di-pin & halaman internal Chrome), *drag-and-drop* tab antar sesi, pindah sesi antar space, *inline rename*, **Copy as Markdown**, favicon asli, deteksi duplikat URL, label sesi lama (30+ hari), dan kunci (*Lock*) koleksi penting. |
-| **Daily Top 3 + Pomodoro & Blocker** | Tetapkan 1 target prioritas untuk Kuliah, Kerja, dan Belajar setiap hari. Lengkap dengan timer Pomodoro (`chrome.alarms` + badge + notifikasi), **Focus Site Blocker** ringan saat sesi fokus berjalan, dan **Launch Mode** per space. |
-| **Learning Queue, Notes & Insights** | Inbox baca/tonton (*Belum*, *Lagi Dipelajari*, *Selesai*), **Catatan Markdown** per space (*checklist* interaktif + blok kode dengan tombol *copy*), *streak* harian, dan kartu **Insight Mingguan**. |
-| **Deadlines & Jadwal** | Countdown otomatis untuk deadline tugas/deliverable terdekat plus daftar jadwal harian manual. |
-| **Command Palette (`Ctrl+K`) & Web Search** | Kotak pencarian web di dashboard yang mengikuti *search engine default* browser (`Enter` tab ini, `Ctrl+Enter` tab baru), plus `Ctrl+K` untuk mencari tab terbuka, tab tersimpan, bookmark, catatan, learning queue, web search, atau pindah space. |
-| **Toolbar Popup & Klik Kanan** | Aksi cepat dari ikon ekstensi atau klik kanan (*"Simpan ke XYContext"*) di halaman mana pun untuk simpan ke Learning Queue atau sesi tab space. |
-| **Onboarding Contoh Data** | Muat contoh data realistis sekali klik (saat pertama kali buka atau dari Pengaturan) untuk langsung mencoba fitur atau mengambil screenshot Chrome Web Store. |
-| **Backup JSON** | Export dan Import seluruh data dalam format JSON agar mudah dipindahkan atau dicadangkan. |
+| **Context Spaces & Custom Spaces** | Separate **University**, **Work**, **Learning**, and **General** — or create custom spaces with your own accent color. Switch to **All** (`Alt+0`) anytime for a unified dashboard. |
+| **Quick Bookmarks** | Per-space Speed Dial shortcuts for tools you open every day (LMS, GitHub, Figma, docs). |
+| **Tab Manager (OneTab-style)** | Save & collapse unpinned tabs in the current window, drag-and-drop tabs between sessions, move sessions across spaces, inline rename, **Copy as Markdown**, real favicons, duplicate cleanup, stale badge (`30+ days`), and **Lock** collections. |
+| **Daily Top 3 + Pomodoro & Blocker** | One priority each for University, Work, and Learning. Pairs with an alarm-backed Pomodoro timer, toolbar badge, desktop notifications, **Launch Mode** (opens locked sessions), and a lightweight **Focus Site Blocker**. |
+| **Learning Queue & Markdown Notes** | Read/Watch Later inbox (`To Do` / `Learning` / `Done`), daily streak, **Weekly Insights**, and XSS-safe Markdown notes with interactive checklists and copyable code blocks (displayed in a 2×2 grid in **All** mode). |
+| **Deadlines & Today's Schedule** | Countdown badges for upcoming deadlines plus a lightweight manual daily agenda. |
+| **Web Search & Command Palette (`Ctrl+K`)** | Search bar following your browser's **default search engine** (`Enter` current tab, `Ctrl+Enter` new tab), plus `Ctrl+K` to search open tabs, saved tabs, Chrome bookmarks, learning queue, notes, web, or jump to any space. |
+| **Popup & Context Menu** | Save open tabs or queue the active page from the toolbar icon, or right-click any page/link → **Simpan ke XYContext**. |
+| **Onboarding & JSON Backup** | One-click sample data loader to explore (or capture screenshots), plus full JSON Export/Import backup. |
+| **Bilingual & Adaptive Theme** | Indonesian and English UI toggle; System, Light, and Dark modes with smooth motion respecting `prefers-reduced-motion`. |
 
 ---
 
-## Shortcut Keyboard
+## Keyboard Shortcuts
 
-| Shortcut | Fungsi |
+| Shortcut | Action |
 | --- | --- |
-| `Ctrl+K` / `Cmd+K` | Buka Command Palette |
-| `Alt+Shift+S` | *(Global)* Simpan & tutup semua tab aktif ke space saat ini |
-| `Alt+0` | Pindah ke mode **Semua Workspace** (disatukan) |
-| `Alt+1` | Pindah ke space **Kuliah** |
-| `Alt+2` | Pindah ke space **Kerja** |
-| `Alt+3` | Pindah ke space **Belajar** |
-| `Alt+4` | Pindah ke space **Umum** |
-| `↑` / `↓` + `Enter` | Navigasi & pilih hasil di Command Palette |
-| `Esc` | Tutup Command Palette atau dialog |
+| `Ctrl+K` / `Cmd+K` | Open Command Palette |
+| `Alt+Shift+S` | *(Global)* Save & collapse all open tabs to the active space |
+| `Alt+0` | Switch to **All Workspaces** (Unified mode) |
+| `Alt+1` – `Alt+4` | Switch to **University**, **Work**, **Learning**, or **General** |
+| `↑` / `↓` + `Enter` | Navigate & select in Command Palette |
+| `Esc` | Close Command Palette or dialog |
 
 ---
 
-## Memasang di Chrome (Load Unpacked)
+## Install
 
-1. Clone repository dan install dependencies:
-   ```bash
-   git clone https://github.com/xyukii/xycontext.git
-   cd xycontext
-   npm install
-   ```
-2. Build ekstensi untuk produksi:
-   ```bash
-   npm run build
-   ```
-3. Buka `chrome://extensions/` di Google Chrome.
-4. Aktifkan **Developer mode** di pojok kanan atas.
-5. Klik **Load unpacked**, lalu pilih folder `dist/`.
-6. Buka tab baru untuk mulai menggunakan **XYContext**.
+### Chrome Web Store *(recommended)*
+Once published, install **XYContext** directly from the Chrome Web Store. *(Listing details are tracked in [CHROMEWEBSTORE.md](CHROMEWEBSTORE.md).)*
+
+### Load Unpacked (from source)
+```bash
+git clone https://github.com/xyukii/xycontext.git
+cd xycontext
+npm install
+npm run build
+```
+1. Open `chrome://extensions/` in Google Chrome.
+2. Enable **Developer mode** (top-right).
+3. Click **Load unpacked** and select the `dist/` folder.
+4. Open a new tab to launch **XYContext**.
 
 ---
 
-## Pengembangan, QA & QC
+## Development, QA & QC
 
 ```bash
-# Jalankan unit tests (Vitest)
-npm test
-
-# Generate icons (16/32/48/128), typecheck TypeScript, dan build MV3
-npm run build
-
-# Audit QC: validasi manifest MV3, dimensi PNG, batas deskripsi, dan aturan CSP
-npm run verify
-
-# Jalankan E2E QA (Playwright)
-npm run test:e2e
-
-# Paketkan ZIP bersih siap upload ke Chrome Web Store
-npm run package
-
-# Jalankan seluruh pipeline build → test → verify → e2e → package
-npm run qa
+npm test             # Run unit tests (Vitest)
+npm run build        # Generate PNG icons, typecheck (tsc), and build MV3 dist/
+npm run verify       # QC audit: MV3 manifest, PNG dimensions, description length & CSP
+npm run test:e2e     # Run end-to-end QA tests (Playwright)
+npm run screenshots  # Capture 1280×800 screenshots & 440×280 promo tile
+npm run package      # Package clean release/xycontext-v1.5.0.zip
+npm run qa           # Full pipeline: build → test → verify → test:e2e → package
 ```
 
-### Struktur Proyek
+<details>
+<summary><b>Project Structure</b></summary>
 
 ```text
 xycontext/
 ├── public/
-│   ├── manifest.json            # Konfigurasi Chrome Extension Manifest V3
-│   ├── theme-init.js            # Bootstrap tema bebas inline-script (patuh CSP MV3)
-│   └── icons/                   # Ikon PNG (16, 32, 48, 128 px)
+│   ├── manifest.json            # Manifest V3 config
+│   ├── theme-init.js            # CSP-safe color-scheme bootstrap
+│   └── icons/                   # Generated PNG icons (16, 32, 48, 128 px)
 ├── scripts/
-│   ├── generate-icons.mjs       # Generator ikon PNG otomatis
-│   ├── capture-screenshots.mjs  # Generator screenshot 1280×800 & promo tile CWS
-│   ├── verify-extension.mjs     # Skrip audit QC MV3 & CSP
-│   └── package-cws.mjs          # Packaging ZIP untuk Chrome Web Store
+│   ├── generate-icons.mjs       # Zero-dependency PNG icon generator
+│   ├── capture-screenshots.mjs  # Automated CWS screenshots & promo tile
+│   ├── verify-extension.mjs     # MV3 & CSP QC gate
+│   └── package-cws.mjs          # Clean ZIP packager
+├── screenshots/                 # Store listing assets (1280×800 & 440×280)
 ├── src/
-│   ├── background/              # MV3 Service Worker (alarms, badge, notifications)
-│   ├── components/              # Komponen UI Dashboard & native <dialog>
-│   ├── core/                    # Logika domain (tabs, pomodoro, streak, storage, i18n, backup)
-│   ├── dashboard/               # Entry point halaman New Tab
-│   ├── popup/                   # Entry point Toolbar Popup
-│   ├── styles/                  # Tailwind v4 + token warna light-dark()
-│   └── __tests__/               # Unit tests (Vitest)
-├── e2e/                         # E2E QA tests (Playwright)
-├── CHROMEWEBSTORE.md            # Listing, justifikasi izin, & checklist CWS
-└── PRIVACY.md                   # Kebijakan privasi (100% lokal)
+│   ├── background/              # MV3 service worker (alarms, contextMenus, commands, blocker)
+│   ├── components/              # Dashboard UI & native <dialog> components
+│   ├── core/                    # Pure domain logic (tabs, search, blocker, pomodoro, streak, storage, i18n, backup)
+│   ├── dashboard/               # New Tab entry point
+│   ├── focus-block/             # Calm Focus Site Blocker reminder page
+│   ├── popup/                   # Toolbar Popup entry point
+│   ├── styles/                  # Tailwind v4, light-dark() tokens & motion system
+│   └── __tests__/               # Vitest unit tests
+├── e2e/                         # Playwright E2E QA suite
+├── plan.md                      # Future feature backlog (v1.6 – v2.0)
+├── CHROMEWEBSTORE.md            # CWS listing copy & permission justifications
+├── PRIVACY.md                   # Local-first privacy policy
+└── LICENSE                      # Apache License 2.0
 ```
 
+</details>
+
 ---
 
-## Privasi & Keamanan
+## Privacy & Permissions
 
-XYContext dirancang **local-first** tanpa backend maupun pelacak pihak ketiga. Ringkasan izin yang digunakan:
+XYContext is **100% local-first** — no backend servers, no analytics, no ads, and no `<all_urls>` host permissions.
 
-| Izin | Tujuan |
+| Permission | Why it is needed |
 | --- | --- |
-| `tabs` | Membaca judul & URL tab aktif untuk menyimpan, menduplikasi, mencari, dan memulihkan sesi tab. |
-| `storage` | Menyimpan seluruh data dashboard secara lokal di browser. |
-| `bookmarks` | Menampilkan hasil bookmark bawaan Chrome saat mencari di `Ctrl+K`. |
-| `alarms` | Menjalankan akhir sesi Pomodoro secara andal meski service worker sedang tidur. |
-| `notifications` | Menampilkan notifikasi konfirmasi Pomodoro selesai & penyimpanan menu klik kanan. |
-| `contextMenus` | Menambahkan menu klik kanan *"Simpan ke XYContext"* untuk menyimpan halaman/tautan langsung ke Learning Queue atau Tab Session. |
-| `search` | Menjalankan pencarian web menggunakan *search engine default* yang diatur di browser pengguna. |
+| `tabs` | Read open tab titles/URLs to save, deduplicate, restore, search, and show the Focus reminder during active Pomodoro Focus sessions. |
+| `storage` | Store spaces, tab sessions, notes, goals, streaks, and preferences locally in your browser. |
+| `bookmarks` | Include your browser bookmarks when searching in the `Ctrl+K` Command Palette. |
+| `alarms` | Trigger Pomodoro timer completion reliably when the service worker suspends. |
+| `notifications` | Display confirmation alerts when Pomodoro ends or when saving via context menu. |
+| `contextMenus` | Add **Simpan ke XYContext** to the right-click menu on pages and links. |
+| `search` | Send web search queries to your browser's configured default search engine. |
 
-Tidak ada `host_permissions` (`<all_urls>`). Detail lengkap tersedia di [PRIVACY.md](./PRIVACY.md).
+Read the full policy in [PRIVACY.md](PRIVACY.md).
 
 ---
 
-## Publish ke Chrome Web Store
+## FAQ
 
-- Checklist lengkap, copy listing, dan justifikasi izin: [CHROMEWEBSTORE.md](./CHROMEWEBSTORE.md)
-- Output paket siap upload: `release/xycontext-v1.5.0.zip` (dihasilkan oleh `npm run package`)
-- Generator screenshot Chrome Web Store (`1280×800`): `npm run screenshots`
+<details>
+<summary><b>Is my browsing data sent anywhere?</b></summary>
+<br />
+No. Everything is stored locally in <code>chrome.storage.local</code> inside your browser. Zero tracking, zero telemetry, and zero third-party requests.
+</details>
+
+<details>
+<summary><b>What happens if I switch computers or uninstall Chrome?</b></summary>
+<br />
+Because data stays on your device, open <b>Settings → Export JSON</b> regularly to keep a backup. You can restore it anytime on another device with <b>Import JSON</b>.
+</details>
+
+<details>
+<summary><b>Which search engine does the search bar use?</b></summary>
+<br />
+It uses whichever default search engine is set in your Chrome Settings (Google, DuckDuckGo, Bing, Brave, Ecosia, or custom) via the official <code>chrome.search</code> API.
+</details>
+
+<details>
+<summary><b>Does deleting a Custom Space delete my saved tabs?</b></summary>
+<br />
+No. Any tab sessions, quick bookmarks, or learning queue items inside that custom space are safely reassigned to <b>General (Umum)</b>.
+</details>
 
 ---
 
 ## Roadmap
 
-- [x] **v1.1** — Quick Bookmarks / Speed Dial per space, *inline rename* sesi tab, *Copy as Markdown*, dan favicon asli situs
-- [x] **v1.1** — Context Menu klik kanan (*"Simpan ke XYContext"*) & onboarding sample data
-- [x] **v1.2** — Catatan Markdown dengan *checklist* & blok kode, *Launch Mode* per space, shortcut global `Alt+Shift+S`, dan ringkasan **Insight Mingguan**
-- [x] **v1.2** — *Drag-and-drop* tab antar sesi, pindah sesi antar space, label sesi lama (30+ hari), dan skrip auto-screenshot CWS
-- [x] **v1.3** — **Unified Workspace Mode** (`Semua` / `Terpisah`, shortcut `Alt+0`) dengan grid Catatan Markdown 2×2
-- [x] **v1.4** — Pencarian web mengikuti *search engine default* browser di Dashboard & Command Palette (`Ctrl+K`)
-- [x] **v1.5** — **Custom Spaces** (tambah/hapus dengan warna aksen) & **Focus Site Blocker** ringan saat timer Pomodoro Fokus berjalan
-- [ ] **v1.6 / v2.0** — Lihat roadmap lengkap di [plan.md](./plan.md)
+Upcoming plans (auto-backup & bookmark import, widget layout toggles, optional `chrome.storage.sync`, and read-only Google Calendar sync) are tracked in [plan.md](plan.md).
+
+---
+
+## Contributing
+
+Contributions are welcome!
+
+1. **Bug reports & feature requests**: open an issue on [GitHub Issues](https://github.com/xyukii/xycontext/issues).
+2. **Pull requests**: fork the repo, create a branch, keep changes focused, and make sure `npm run qa` passes before submitting.
 
 ---
 
 ## License
 
-Dilisensikan di bawah **Apache License 2.0** — lihat file [LICENSE](./LICENSE).
-
----
-
-<div align="center">
-
-Dibuat untuk tetap fokus di antara kuliah, kerja, dan belajar.
-
-</div>
+Licensed under the **Apache License 2.0** — Copyright 2026 **xyukii**. See [LICENSE](LICENSE) for details.
